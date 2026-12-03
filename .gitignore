@@ -15,3 +15,5 @@ qc/TestRun/Bug_Summary.xlsx
 qc/results/
 qc/.tmp/
 __pycache__/
+# LMS package output (npm run package:lms)
+release/

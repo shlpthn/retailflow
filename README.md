@@ -4,9 +4,16 @@ A multi-store retail management platform with Role-Based Access Control (RBAC) e
 
 ---
 
+## Documentation
+
+- [Installation Guide](docs/INSTALL_GUIDE.md): local setup, settings, database, Render demo environment and the LMS package
+- [User Guide](docs/USER_GUIDE.md): how each role uses RetailFlow
+
+---
+
 ## Requirements
 
-- **Node.js**: `v18.x` or higher (tested with Node 20 / 24)
+- **Node.js**: `v22.x` or higher (tested with Node 24 / 26)
 - **npm**: `v9.x` or higher
 - **OS**: Windows, macOS, or Linux
 - **No external database required**: Ships with SQLite (`better-sqlite3`) and creates `data/retailflow.db` automatically on first run.
