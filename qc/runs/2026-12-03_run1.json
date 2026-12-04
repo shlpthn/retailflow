@@ -1,0 +1,670 @@
+{
+  "date": "2026-12-03",
+  "run": 1,
+  "title": "RF-07 QC — store scope, price/promotion snapshot, reprint audit (deploy/render @ 8491fd4)",
+  "kind": "regular",
+  "scope": [
+    "RF-07"
+  ],
+  "startedAt": "2026-12-03T14:41:57.819Z",
+  "finishedAt": "2026-12-03T14:42:07.531Z",
+  "simulatedDate": false,
+  "actuallyExecutedAt": "2026-12-03T14:41:57.819Z",
+  "build": "8491fd4",
+  "git": {
+    "commit": "8491fd4",
+    "branch": "qc/sprint-6-rf07-rf11"
+  },
+  "node": "v24.9.0",
+  "results": [
+    {
+      "id": "TC-07.1-01",
+      "pbi": "RF-07",
+      "us": "US-07.1",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:41:57.819Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — 2 receipts"
+        },
+        {
+          "n": 2,
+          "actual": "As expected — 3 receipts"
+        },
+        {
+          "n": 3,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 701
+    },
+    {
+      "id": "TC-07.1-02",
+      "pbi": "RF-07",
+      "us": "US-07.1",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:41:58.531Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — receipt SALE1018"
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 395
+    },
+    {
+      "id": "TC-07.1-03",
+      "pbi": "RF-07",
+      "us": "US-07.1",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:41:58.926Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — 1 row"
+        },
+        {
+          "n": 2,
+          "actual": "As expected — 0 rows, no Uptown receipt"
+        }
+      ],
+      "durationMs": 532
+    },
+    {
+      "id": "TC-07.1-04",
+      "pbi": "RF-07",
+      "us": "US-07.1",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:41:59.458Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 389
+    },
+    {
+      "id": "TC-07.1-05",
+      "pbi": "RF-07",
+      "us": "US-07.1",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:41:59.847Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — 20 rows, newest first, total 25"
+        },
+        {
+          "n": 2,
+          "actual": "As expected — 5 rows"
+        },
+        {
+          "n": 3,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 369
+    },
+    {
+      "id": "TC-07.1-06",
+      "pbi": "RF-07",
+      "us": "US-07.1",
+      "ac": "AC2",
+      "executedAt": "2026-12-03T14:42:00.216Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 619
+    },
+    {
+      "id": "TC-07.1-07",
+      "pbi": "RF-07",
+      "us": "US-07.1",
+      "ac": "AC2",
+      "executedAt": "2026-12-03T14:42:00.835Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — 3 Downtown receipts"
+        }
+      ],
+      "durationMs": 469
+    },
+    {
+      "id": "TC-07.1-08",
+      "pbi": "RF-07",
+      "us": "US-07.1",
+      "ac": "AC2",
+      "executedAt": "2026-12-03T14:42:01.304Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 449
+    },
+    {
+      "id": "TC-07.1-09",
+      "pbi": "RF-07",
+      "us": "US-07.1",
+      "ac": "AC2",
+      "executedAt": "2026-12-03T14:42:01.754Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — only the Uptown receipt"
+        }
+      ],
+      "durationMs": 451
+    },
+    {
+      "id": "TC-07.1-11",
+      "pbi": "RF-07",
+      "us": "US-07.1",
+      "ac": "AC3",
+      "executedAt": "2026-12-03T14:42:02.205Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — 403"
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 467
+    },
+    {
+      "id": "TC-07.1-12",
+      "pbi": "RF-07",
+      "us": "US-07.1",
+      "ac": "AC3",
+      "executedAt": "2026-12-03T14:42:02.672Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — 403"
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 532
+    },
+    {
+      "id": "TC-07.1-13",
+      "pbi": "RF-07",
+      "us": "US-07.1",
+      "ac": "AC3",
+      "executedAt": "2026-12-03T14:42:03.204Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — 403"
+        },
+        {
+          "n": 2,
+          "actual": "As expected — 403"
+        },
+        {
+          "n": 3,
+          "actual": "As expected — 401"
+        }
+      ],
+      "durationMs": 366
+    },
+    {
+      "id": "TC-07.1-14",
+      "pbi": "RF-07",
+      "us": "US-07.1",
+      "ac": "AC4",
+      "executedAt": "2026-12-03T14:42:03.571Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — all refused (404)"
+        },
+        {
+          "n": 2,
+          "actual": "As expected — unchanged"
+        }
+      ],
+      "durationMs": 438
+    },
+    {
+      "id": "TC-07.1-15",
+      "pbi": "RF-07",
+      "us": "US-07.1",
+      "ac": "AC4",
+      "executedAt": "2026-12-03T14:42:04.010Z",
+      "status": "NOT_RUN",
+      "failedStep": null,
+      "message": "",
+      "durationMs": null,
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Not executed — manual UI test, pending tester"
+        },
+        {
+          "n": 1,
+          "actual": "Not executed — manual UI test, pending tester"
+        }
+      ]
+    },
+    {
+      "id": "TC-07.2-01",
+      "pbi": "RF-07",
+      "us": "US-07.2",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:04.010Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — receipt STORE_001-20261203-000001, total 86"
+        },
+        {
+          "n": 2,
+          "actual": "As expected — STORE_001-20261203-000001: all fields present"
+        }
+      ],
+      "durationMs": 260
+    },
+    {
+      "id": "TC-07.2-02",
+      "pbi": "RF-07",
+      "us": "US-07.2",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:04.271Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — total 59"
+        },
+        {
+          "n": 2,
+          "actual": "As expected — identical"
+        },
+        {
+          "n": 3,
+          "actual": "As expected — identical"
+        }
+      ],
+      "durationMs": 322
+    },
+    {
+      "id": "TC-07.2-03",
+      "pbi": "RF-07",
+      "us": "US-07.2",
+      "ac": "AC2",
+      "executedAt": "2026-12-03T14:42:04.593Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — total 45"
+        },
+        {
+          "n": 2,
+          "actual": "As expected — price 50 saved"
+        },
+        {
+          "n": 3,
+          "actual": "As expected — unchanged"
+        },
+        {
+          "n": 4,
+          "actual": "As expected — new receipt total 50"
+        }
+      ],
+      "durationMs": 296
+    },
+    {
+      "id": "TC-07.2-04",
+      "pbi": "RF-07",
+      "us": "US-07.2",
+      "ac": "AC2",
+      "executedAt": "2026-12-03T14:42:04.889Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — SAVE10, total 59"
+        },
+        {
+          "n": 2,
+          "actual": "As expected — ended; QC Winter 20% created"
+        },
+        {
+          "n": 3,
+          "actual": "As expected — unchanged"
+        }
+      ],
+      "durationMs": 303
+    },
+    {
+      "id": "TC-07.2-05",
+      "pbi": "RF-07",
+      "us": "US-07.2",
+      "ac": "AC2",
+      "executedAt": "2026-12-03T14:42:05.192Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — Denim Jeans 45"
+        },
+        {
+          "n": 2,
+          "actual": "As expected — saved"
+        },
+        {
+          "n": 3,
+          "actual": "As expected — unchanged"
+        }
+      ],
+      "durationMs": 557
+    },
+    {
+      "id": "TC-07.2-06",
+      "pbi": "RF-07",
+      "us": "US-07.2",
+      "ac": "AC3",
+      "executedAt": "2026-12-03T14:42:05.749Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — nothing found"
+        },
+        {
+          "n": 2,
+          "actual": "As expected — nothing found"
+        },
+        {
+          "n": 3,
+          "actual": "As expected — 403"
+        },
+        {
+          "n": 4,
+          "actual": "As expected — DENIED entry recorded"
+        }
+      ],
+      "durationMs": 436
+    },
+    {
+      "id": "TC-07.2-07",
+      "pbi": "RF-07",
+      "us": "US-07.2",
+      "ac": "AC3",
+      "executedAt": "2026-12-03T14:42:06.185Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — STORE_001-20261203-000001"
+        },
+        {
+          "n": 2,
+          "actual": "As expected — STORE_002-20261203-000001"
+        }
+      ],
+      "durationMs": 386
+    },
+    {
+      "id": "TC-07.2-08",
+      "pbi": "RF-07",
+      "us": "US-07.2",
+      "ac": "AC3",
+      "executedAt": "2026-12-03T14:42:06.571Z",
+      "status": "FAIL",
+      "failedStep": 1,
+      "message": "HTTP 404 (route does not exist: POST /api/sales/SALE1019/reprint)",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "Failed — HTTP 404 (route does not exist: POST /api/sales/SALE1019/reprint)"
+        },
+        {
+          "n": 2,
+          "actual": "Not executed (stopped at step 1)"
+        },
+        {
+          "n": 3,
+          "actual": "Not executed (stopped at step 1)"
+        }
+      ],
+      "durationMs": 350
+    },
+    {
+      "id": "TC-07.2-09",
+      "pbi": "RF-07",
+      "us": "US-07.2",
+      "ac": "AC4",
+      "executedAt": "2026-12-03T14:42:06.921Z",
+      "status": "FAIL",
+      "failedStep": 1,
+      "message": "no reprint action — HTTP 404 (route does not exist: POST /api/sales/SALE1012/reprint)",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "Failed — no reprint action — HTTP 404 (route does not exist: POST /api/sales/SALE1012/reprint)"
+        },
+        {
+          "n": 2,
+          "actual": "Not executed (stopped at step 1)"
+        }
+      ],
+      "durationMs": 317
+    },
+    {
+      "id": "TC-07.2-10",
+      "pbi": "RF-07",
+      "us": "US-07.2",
+      "ac": "AC4",
+      "executedAt": "2026-12-03T14:42:07.238Z",
+      "status": "FAIL",
+      "failedStep": 1,
+      "message": "reprint calls answered 404, 404, 404 (no reprint action)",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "Failed — reprint calls answered 404, 404, 404 (no reprint action)"
+        },
+        {
+          "n": 2,
+          "actual": "Not executed (stopped at step 1)"
+        },
+        {
+          "n": 3,
+          "actual": "Not executed (stopped at step 1)"
+        }
+      ],
+      "durationMs": 293
+    },
+    {
+      "id": "TC-07.2-11",
+      "pbi": "RF-07",
+      "us": "US-07.2",
+      "ac": "AC4",
+      "executedAt": "2026-12-03T14:42:07.531Z",
+      "status": "NOT_RUN",
+      "failedStep": null,
+      "message": "",
+      "durationMs": null,
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Not executed — manual UI test, pending tester"
+        },
+        {
+          "n": 1,
+          "actual": "Not executed — manual UI test, pending tester"
+        },
+        {
+          "n": 2,
+          "actual": "Not executed — manual UI test, pending tester"
+        }
+      ]
+    }
+  ]
+}

@@ -137,6 +137,7 @@ class Context {
     this.tokens = {};
     this.stepNo = 0;          // step of the written test case currently being executed
     this.observed = {};       // step number -> what was observed when it passed
+    this.manualChecks = {};   // step number -> what still has to be checked on screen
   }
 
   /** Enter step n of the test case (failures from here on are reported against it). */
@@ -148,6 +149,14 @@ class Context {
   /** Record what was observed in the current step (shown in Actual Result when it passes). */
   saw(text) {
     this.observed[this.stepNo] = text;
+  }
+
+  /**
+   * The current step (or part of it) can only be checked on screen: the run reports it as a
+   * pending manual UI check instead of "As expected".
+   */
+  manual(what) {
+    this.manualChecks[this.stepNo] = what;
   }
 
   async token(username) {

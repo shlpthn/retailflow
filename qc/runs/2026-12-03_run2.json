@@ -1,0 +1,2310 @@
+{
+  "date": "2026-12-03",
+  "run": 2,
+  "title": "US-11.4 Re-test resolved defects (deploy/render @ 8491fd4)",
+  "kind": "retest",
+  "retest": [
+    {
+      "id": "BUG-001",
+      "refs": [
+        "TC-06.4-10#1"
+      ]
+    },
+    {
+      "id": "BUG-002",
+      "refs": [
+        "TC-08.1-03#2"
+      ]
+    },
+    {
+      "id": "BUG-005",
+      "refs": [
+        "TC-06.4-12#1",
+        "TC-06.4-13#2"
+      ]
+    },
+    {
+      "id": "BUG-006",
+      "refs": [
+        "TC-06.4-03#2",
+        "TC-06.4-04#2",
+        "TC-06.4-05#2"
+      ]
+    },
+    {
+      "id": "BUG-007",
+      "refs": [
+        "TC-08.3-03#2",
+        "TC-08.3-03#3"
+      ]
+    },
+    {
+      "id": "BUG-010",
+      "refs": [
+        "TC-07.1-06#1"
+      ]
+    },
+    {
+      "id": "BUG-011",
+      "refs": [
+        "TC-07.1-08#1",
+        "TC-10.1-03#1",
+        "TC-10.1-09#2"
+      ]
+    },
+    {
+      "id": "BUG-012",
+      "refs": [
+        "TC-07.1-01#1",
+        "TC-07.1-02#2",
+        "TC-07.1-03#1",
+        "TC-07.1-04#1"
+      ]
+    },
+    {
+      "id": "BUG-015",
+      "refs": [
+        "TC-08.2-02#1"
+      ]
+    },
+    {
+      "id": "BUG-016",
+      "refs": [
+        "TC-08.4-02#1",
+        "TC-08.6-02#1"
+      ]
+    },
+    {
+      "id": "BUG-017",
+      "refs": [
+        "TC-07.1-11#1",
+        "TC-07.1-12#1",
+        "TC-10.1-04#1"
+      ]
+    },
+    {
+      "id": "BUG-018",
+      "refs": [
+        "TC-06.4-02#1"
+      ]
+    },
+    {
+      "id": "BUG-019",
+      "refs": [
+        "TC-08.1-04#2"
+      ]
+    },
+    {
+      "id": "BUG-020",
+      "refs": [
+        "TC-07.1-05#3"
+      ]
+    },
+    {
+      "id": "BUG-021",
+      "refs": [
+        "TC-06.4-09#3"
+      ]
+    },
+    {
+      "id": "BUG-022",
+      "refs": [
+        "TC-07.1-05#2"
+      ]
+    },
+    {
+      "id": "BUG-023",
+      "refs": [
+        "TC-08.1-09#1",
+        "TC-08.1-10#1"
+      ]
+    },
+    {
+      "id": "BUG-024",
+      "refs": [
+        "TC-08.2-04#1"
+      ]
+    },
+    {
+      "id": "BUG-025",
+      "refs": [
+        "TC-08.3-04#1"
+      ]
+    },
+    {
+      "id": "BUG-026",
+      "refs": [
+        "TC-08.3-08#1",
+        "TC-08.3-09#1"
+      ]
+    },
+    {
+      "id": "BUG-027",
+      "refs": [
+        "TC-08.5-01#1",
+        "TC-08.5-02#1"
+      ]
+    },
+    {
+      "id": "BUG-028",
+      "refs": [
+        "TC-08.6-04#2"
+      ]
+    },
+    {
+      "id": "BUG-029",
+      "refs": [
+        "TC-08.7-01#1",
+        "TC-08.7-02#1"
+      ]
+    },
+    {
+      "id": "BUG-030",
+      "refs": [
+        "TC-08.2-01#1"
+      ]
+    },
+    {
+      "id": "BUG-031",
+      "refs": [
+        "TC-08.8-02#2"
+      ]
+    },
+    {
+      "id": "BUG-032",
+      "refs": [
+        "TC-08.6-09#2"
+      ]
+    },
+    {
+      "id": "BUG-034",
+      "refs": [
+        "TC-08.8-01#2"
+      ]
+    },
+    {
+      "id": "BUG-035",
+      "refs": [
+        "TC-08.8-03#1"
+      ]
+    },
+    {
+      "id": "BUG-037",
+      "refs": [
+        "TC-09.1-01#1",
+        "TC-09.1-02#1",
+        "TC-09.1-12#1",
+        "TC-09.2-03#1"
+      ]
+    },
+    {
+      "id": "BUG-038",
+      "refs": [
+        "TC-09.1-04#1",
+        "TC-09.1-05#1",
+        "TC-09.1-09#1"
+      ]
+    },
+    {
+      "id": "BUG-039",
+      "refs": [
+        "TC-09.1-06#1",
+        "TC-09.1-07#2",
+        "TC-09.2-02#1"
+      ]
+    },
+    {
+      "id": "BUG-040",
+      "refs": [
+        "TC-09.1-10#1"
+      ]
+    },
+    {
+      "id": "BUG-041",
+      "refs": [
+        "TC-09.2-04#1",
+        "TC-09.2-05#1"
+      ]
+    },
+    {
+      "id": "BUG-042",
+      "refs": [
+        "TC-09.2-03#1"
+      ]
+    },
+    {
+      "id": "BUG-043",
+      "refs": [
+        "TC-09.2-06#1"
+      ]
+    },
+    {
+      "id": "BUG-044",
+      "refs": [
+        "TC-09.3-02#1",
+        "TC-09.3-03#1"
+      ]
+    },
+    {
+      "id": "BUG-045",
+      "refs": [
+        "TC-09.3-05#2"
+      ]
+    },
+    {
+      "id": "BUG-046",
+      "refs": [
+        "TC-09.3-04#3"
+      ]
+    },
+    {
+      "id": "BUG-047",
+      "refs": [
+        "TC-09.3-06#2"
+      ]
+    },
+    {
+      "id": "BUG-048",
+      "refs": [
+        "TC-10.1-06#1"
+      ]
+    },
+    {
+      "id": "BUG-049",
+      "refs": [
+        "TC-10.1-01#1",
+        "TC-10.1-02#1"
+      ]
+    },
+    {
+      "id": "BUG-050",
+      "refs": [
+        "TC-10.1-05#1"
+      ]
+    },
+    {
+      "id": "BUG-052",
+      "refs": [
+        "TC-10.2-01#1",
+        "TC-10.2-02#1"
+      ]
+    },
+    {
+      "id": "BUG-053",
+      "refs": [
+        "TC-10.3-02#1"
+      ]
+    },
+    {
+      "id": "BUG-054",
+      "refs": [
+        "TC-10.3-03#1",
+        "TC-10.3-04#1"
+      ]
+    },
+    {
+      "id": "BUG-055",
+      "refs": [
+        "TC-10.4-01#1",
+        "TC-10.4-02#1",
+        "TC-10.4-03#1"
+      ]
+    },
+    {
+      "id": "BUG-056",
+      "refs": [
+        "TC-10.5-01#1"
+      ]
+    },
+    {
+      "id": "BUG-057",
+      "refs": [
+        "TC-10.5-04#1"
+      ]
+    },
+    {
+      "id": "BUG-058",
+      "refs": [
+        "TC-10.5-05#1"
+      ]
+    },
+    {
+      "id": "BUG-059",
+      "refs": [
+        "TC-10.5-07#1"
+      ]
+    },
+    {
+      "id": "BUG-060",
+      "refs": [
+        "TC-10.5-10#2"
+      ]
+    },
+    {
+      "id": "BUG-061",
+      "refs": [
+        "TC-10.5-02#2"
+      ]
+    },
+    {
+      "id": "BUG-062",
+      "refs": [
+        "TC-10.5-03#2"
+      ]
+    }
+  ],
+  "scope": [
+    "RF-06",
+    "RF-07",
+    "RF-08",
+    "RF-09",
+    "RF-10",
+    "RF-11"
+  ],
+  "startedAt": "2026-12-03T14:42:13.710Z",
+  "finishedAt": "2026-12-03T14:42:54.519Z",
+  "simulatedDate": false,
+  "actuallyExecutedAt": "2026-12-03T14:42:13.710Z",
+  "build": "8491fd4",
+  "git": {
+    "commit": "8491fd4",
+    "branch": "qc/sprint-6-rf07-rf11"
+  },
+  "node": "v24.9.0",
+  "results": [
+    {
+      "id": "TC-06.4-02",
+      "pbi": "RF-06",
+      "us": "US-06.4",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:13.757Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — HTTP 400 \"paymentMethod must be one of CASH, BANK_TRANSFER_QR, CARD\""
+        },
+        {
+          "n": 2,
+          "actual": "As expected — on-hand 50"
+        }
+      ],
+      "durationMs": 306
+    },
+    {
+      "id": "TC-06.4-03",
+      "pbi": "RF-06",
+      "us": "US-06.4",
+      "ac": "AC2",
+      "executedAt": "2026-12-03T14:42:14.064Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "Not executed — manual UI check pending: cart shows tendered 20 against total 45",
+          "manual": true
+        },
+        {
+          "n": 2,
+          "actual": "As expected — HTTP 400 \"Amount tendered 20 is less than the total 45\""
+        },
+        {
+          "n": 3,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 298
+    },
+    {
+      "id": "TC-06.4-04",
+      "pbi": "RF-06",
+      "us": "US-06.4",
+      "ac": "AC2",
+      "executedAt": "2026-12-03T14:42:14.362Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — receipt SALE1012"
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 263
+    },
+    {
+      "id": "TC-06.4-05",
+      "pbi": "RF-06",
+      "us": "US-06.4",
+      "ac": "AC2",
+      "executedAt": "2026-12-03T14:42:14.626Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "Not executed — manual UI check pending: change due 5 shown before completing",
+          "manual": true
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 259
+    },
+    {
+      "id": "TC-06.4-09",
+      "pbi": "RF-06",
+      "us": "US-06.4",
+      "ac": "AC4",
+      "executedAt": "2026-12-03T14:42:14.886Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "Not executed — manual UI check pending: open cart in browser A (the API has no server-side cart)",
+          "manual": true
+        },
+        {
+          "n": 2,
+          "actual": "As expected — Denim 7, Rain Jacket 2"
+        },
+        {
+          "n": 3,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 350
+    },
+    {
+      "id": "TC-06.4-10",
+      "pbi": "RF-06",
+      "us": "US-06.4",
+      "ac": "AC4",
+      "executedAt": "2026-12-03T14:42:15.236Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — HTTP 409 \"Insufficient stock: Rain Jacket (3 left)\""
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 296
+    },
+    {
+      "id": "TC-06.4-12",
+      "pbi": "RF-06",
+      "us": "US-06.4",
+      "ac": "AC5",
+      "executedAt": "2026-12-03T14:42:15.532Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — same receipt returned"
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 301
+    },
+    {
+      "id": "TC-06.4-13",
+      "pbi": "RF-06",
+      "us": "US-06.4",
+      "ac": "AC5",
+      "executedAt": "2026-12-03T14:42:15.833Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — requests answered"
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 299
+    },
+    {
+      "id": "TC-07.1-01",
+      "pbi": "RF-07",
+      "us": "US-07.1",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:16.132Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — 2 receipts"
+        },
+        {
+          "n": 2,
+          "actual": "As expected — 3 receipts"
+        },
+        {
+          "n": 3,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 644
+    },
+    {
+      "id": "TC-07.1-02",
+      "pbi": "RF-07",
+      "us": "US-07.1",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:16.776Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — receipt SALE1018"
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 389
+    },
+    {
+      "id": "TC-07.1-03",
+      "pbi": "RF-07",
+      "us": "US-07.1",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:17.165Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — 1 row"
+        },
+        {
+          "n": 2,
+          "actual": "As expected — 0 rows, no Uptown receipt"
+        }
+      ],
+      "durationMs": 453
+    },
+    {
+      "id": "TC-07.1-04",
+      "pbi": "RF-07",
+      "us": "US-07.1",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:17.618Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 387
+    },
+    {
+      "id": "TC-07.1-05",
+      "pbi": "RF-07",
+      "us": "US-07.1",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:18.005Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — 20 rows, newest first, total 25"
+        },
+        {
+          "n": 2,
+          "actual": "As expected — 5 rows"
+        },
+        {
+          "n": 3,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 348
+    },
+    {
+      "id": "TC-07.1-06",
+      "pbi": "RF-07",
+      "us": "US-07.1",
+      "ac": "AC2",
+      "executedAt": "2026-12-03T14:42:18.354Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 429
+    },
+    {
+      "id": "TC-07.1-08",
+      "pbi": "RF-07",
+      "us": "US-07.1",
+      "ac": "AC2",
+      "executedAt": "2026-12-03T14:42:18.783Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 465
+    },
+    {
+      "id": "TC-07.1-11",
+      "pbi": "RF-07",
+      "us": "US-07.1",
+      "ac": "AC3",
+      "executedAt": "2026-12-03T14:42:19.248Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — 403"
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 459
+    },
+    {
+      "id": "TC-07.1-12",
+      "pbi": "RF-07",
+      "us": "US-07.1",
+      "ac": "AC3",
+      "executedAt": "2026-12-03T14:42:19.707Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — 403"
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 485
+    },
+    {
+      "id": "TC-08.1-03",
+      "pbi": "RF-08",
+      "us": "US-08.1",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:20.192Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — 400, 400"
+        },
+        {
+          "n": 2,
+          "actual": "As expected — 400, 400"
+        },
+        {
+          "n": 3,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 295
+    },
+    {
+      "id": "TC-08.1-04",
+      "pbi": "RF-08",
+      "us": "US-08.1",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:20.487Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — HTTP 404 \"Unknown product\""
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 289
+    },
+    {
+      "id": "TC-08.1-09",
+      "pbi": "RF-08",
+      "us": "US-08.1",
+      "ac": "AC5",
+      "executedAt": "2026-12-03T14:42:20.776Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — Cancelled"
+        },
+        {
+          "n": 2,
+          "actual": "As expected — not in the pending queue"
+        }
+      ],
+      "durationMs": 298
+    },
+    {
+      "id": "TC-08.1-10",
+      "pbi": "RF-08",
+      "us": "US-08.1",
+      "ac": "AC5",
+      "executedAt": "2026-12-03T14:42:21.074Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — 409"
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 576
+    },
+    {
+      "id": "TC-08.2-01",
+      "pbi": "RF-08",
+      "us": "US-08.2",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:21.650Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 356
+    },
+    {
+      "id": "TC-08.2-02",
+      "pbi": "RF-08",
+      "us": "US-08.2",
+      "ac": "AC2",
+      "executedAt": "2026-12-03T14:42:22.007Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 385
+    },
+    {
+      "id": "TC-08.2-04",
+      "pbi": "RF-08",
+      "us": "US-08.2",
+      "ac": "AC3",
+      "executedAt": "2026-12-03T14:42:22.392Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — 400"
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 297
+    },
+    {
+      "id": "TC-08.3-03",
+      "pbi": "RF-08",
+      "us": "US-08.3",
+      "ac": "AC2",
+      "executedAt": "2026-12-03T14:42:22.689Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — HTTP 409 \"Source store does not have enough stock for this transfer\""
+        },
+        {
+          "n": 2,
+          "actual": "As expected — 400, 404"
+        },
+        {
+          "n": 3,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 293
+    },
+    {
+      "id": "TC-08.3-04",
+      "pbi": "RF-08",
+      "us": "US-08.3",
+      "ac": "AC2",
+      "executedAt": "2026-12-03T14:42:22.982Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 286
+    },
+    {
+      "id": "TC-08.3-08",
+      "pbi": "RF-08",
+      "us": "US-08.3",
+      "ac": "AC5",
+      "executedAt": "2026-12-03T14:42:23.269Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — Cancelled"
+        },
+        {
+          "n": 2,
+          "actual": "As expected — allocated 0, allocated again, stock unchanged"
+        }
+      ],
+      "durationMs": 310
+    },
+    {
+      "id": "TC-08.3-09",
+      "pbi": "RF-08",
+      "us": "US-08.3",
+      "ac": "AC5",
+      "executedAt": "2026-12-03T14:42:23.579Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 331
+    },
+    {
+      "id": "TC-08.4-02",
+      "pbi": "RF-08",
+      "us": "US-08.4",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:23.910Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 321
+    },
+    {
+      "id": "TC-08.5-01",
+      "pbi": "RF-08",
+      "us": "US-08.5",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:24.231Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — Unfulfillable"
+        },
+        {
+          "n": 2,
+          "actual": "As expected — 10 open again and re-allocated, stock unchanged. Manual UI check pending: HO notification (notifications are not exposed by the API)",
+          "manual": true
+        }
+      ],
+      "durationMs": 349
+    },
+    {
+      "id": "TC-08.5-02",
+      "pbi": "RF-08",
+      "us": "US-08.5",
+      "ac": "AC2",
+      "executedAt": "2026-12-03T14:42:24.580Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — 400"
+        },
+        {
+          "n": 2,
+          "actual": "As expected — 409"
+        },
+        {
+          "n": 3,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 377
+    },
+    {
+      "id": "TC-08.6-02",
+      "pbi": "RF-08",
+      "us": "US-08.6",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:24.957Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 335
+    },
+    {
+      "id": "TC-08.6-04",
+      "pbi": "RF-08",
+      "us": "US-08.6",
+      "ac": "AC3",
+      "executedAt": "2026-12-03T14:42:25.293Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — Received, 18"
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 368
+    },
+    {
+      "id": "TC-08.6-09",
+      "pbi": "RF-08",
+      "us": "US-08.6",
+      "ac": "INT",
+      "executedAt": "2026-12-03T14:42:25.662Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — all rows match"
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 392
+    },
+    {
+      "id": "TC-08.7-01",
+      "pbi": "RF-08",
+      "us": "US-08.7",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:26.054Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — Completed, shortfall 10"
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 333
+    },
+    {
+      "id": "TC-08.7-02",
+      "pbi": "RF-08",
+      "us": "US-08.7",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:26.387Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 295
+    },
+    {
+      "id": "TC-08.8-01",
+      "pbi": "RF-08",
+      "us": "US-08.8",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:26.682Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — 1 Downtown request(s)"
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 384
+    },
+    {
+      "id": "TC-08.8-02",
+      "pbi": "RF-08",
+      "us": "US-08.8",
+      "ac": "AC2",
+      "executedAt": "2026-12-03T14:42:27.067Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — only C"
+        },
+        {
+          "n": 2,
+          "actual": "As expected — only A"
+        },
+        {
+          "n": 3,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 328
+    },
+    {
+      "id": "TC-08.8-03",
+      "pbi": "RF-08",
+      "us": "US-08.8",
+      "ac": "AC3",
+      "executedAt": "2026-12-03T14:42:27.395Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — REQUESTED → APPROVED → FULFILLMENT_PENDING → DISPATCHED → RECEIVED → COMPLETED"
+        }
+      ],
+      "durationMs": 472
+    },
+    {
+      "id": "TC-09.1-01",
+      "pbi": "RF-09",
+      "us": "US-09.1",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:27.867Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 262
+    },
+    {
+      "id": "TC-09.1-02",
+      "pbi": "RF-09",
+      "us": "US-09.1",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:28.129Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 257
+    },
+    {
+      "id": "TC-09.1-04",
+      "pbi": "RF-09",
+      "us": "US-09.1",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:28.386Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — 400, 400"
+        },
+        {
+          "n": 2,
+          "actual": "As expected — all 400"
+        },
+        {
+          "n": 3,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 265
+    },
+    {
+      "id": "TC-09.1-05",
+      "pbi": "RF-09",
+      "us": "US-09.1",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:28.651Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — 400"
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 260
+    },
+    {
+      "id": "TC-09.1-06",
+      "pbi": "RF-09",
+      "us": "US-09.1",
+      "ac": "AC2",
+      "executedAt": "2026-12-03T14:42:28.911Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 257
+    },
+    {
+      "id": "TC-09.1-07",
+      "pbi": "RF-09",
+      "us": "US-09.1",
+      "ac": "AC2",
+      "executedAt": "2026-12-03T14:42:29.168Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — A saved"
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 265
+    },
+    {
+      "id": "TC-09.1-09",
+      "pbi": "RF-09",
+      "us": "US-09.1",
+      "ac": "AC3",
+      "executedAt": "2026-12-03T14:42:29.433Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 261
+    },
+    {
+      "id": "TC-09.1-10",
+      "pbi": "RF-09",
+      "us": "US-09.1",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:29.694Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — 400"
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 388
+    },
+    {
+      "id": "TC-09.1-12",
+      "pbi": "RF-09",
+      "us": "US-09.1",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:30.082Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — Scheduled"
+        },
+        {
+          "n": 2,
+          "actual": "As expected — Active, discount 2"
+        },
+        {
+          "n": 3,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 6323
+    },
+    {
+      "id": "TC-09.2-02",
+      "pbi": "RF-09",
+      "us": "US-09.2",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:36.405Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 269
+    },
+    {
+      "id": "TC-09.2-03",
+      "pbi": "RF-09",
+      "us": "US-09.2",
+      "ac": "AC2",
+      "executedAt": "2026-12-03T14:42:36.675Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — Inactive"
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 293
+    },
+    {
+      "id": "TC-09.2-04",
+      "pbi": "RF-09",
+      "us": "US-09.2",
+      "ac": "AC2",
+      "executedAt": "2026-12-03T14:42:36.968Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 489
+    },
+    {
+      "id": "TC-09.2-05",
+      "pbi": "RF-09",
+      "us": "US-09.2",
+      "ac": "AC3",
+      "executedAt": "2026-12-03T14:42:37.457Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 319
+    },
+    {
+      "id": "TC-09.2-06",
+      "pbi": "RF-09",
+      "us": "US-09.2",
+      "ac": "AC3",
+      "executedAt": "2026-12-03T14:42:37.776Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 299
+    },
+    {
+      "id": "TC-09.3-02",
+      "pbi": "RF-09",
+      "us": "US-09.3",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:38.075Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 299
+    },
+    {
+      "id": "TC-09.3-03",
+      "pbi": "RF-09",
+      "us": "US-09.3",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:38.374Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — 20"
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 365
+    },
+    {
+      "id": "TC-09.3-04",
+      "pbi": "RF-09",
+      "us": "US-09.3",
+      "ac": "AC2",
+      "executedAt": "2026-12-03T14:42:38.739Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "Not executed — manual UI check pending: cart shows \"Autumn 10% Off\" and total 59",
+          "manual": true
+        },
+        {
+          "n": 2,
+          "actual": "As expected — ended"
+        },
+        {
+          "n": 3,
+          "actual": "As expected — 409 total changed"
+        },
+        {
+          "n": 4,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 309
+    },
+    {
+      "id": "TC-09.3-05",
+      "pbi": "RF-09",
+      "us": "US-09.3",
+      "ac": "AC2",
+      "executedAt": "2026-12-03T14:42:39.048Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "Not executed — manual UI check pending: cart shows the 15 % discount",
+          "manual": true
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 4330
+    },
+    {
+      "id": "TC-09.3-06",
+      "pbi": "RF-09",
+      "us": "US-09.3",
+      "ac": "AC3",
+      "executedAt": "2026-12-03T14:42:43.378Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — receipt SALE1013"
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 439
+    },
+    {
+      "id": "TC-10.1-01",
+      "pbi": "RF-10",
+      "us": "US-10.1",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:43.818Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — 1"
+        },
+        {
+          "n": 2,
+          "actual": "As expected — 2"
+        },
+        {
+          "n": 3,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 611
+    },
+    {
+      "id": "TC-10.1-02",
+      "pbi": "RF-10",
+      "us": "US-10.1",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:44.429Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — [\"2026-10\",\"2026-12\"]"
+        },
+        {
+          "n": 2,
+          "actual": "As expected — day [\"2026-10-24\",\"2026-12-03\"], week [\"2026-W43\",\"2026-W49\"]"
+        }
+      ],
+      "durationMs": 702
+    },
+    {
+      "id": "TC-10.1-03",
+      "pbi": "RF-10",
+      "us": "US-10.1",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:45.131Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — 5 / 509"
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 419
+    },
+    {
+      "id": "TC-10.1-04",
+      "pbi": "RF-10",
+      "us": "US-10.1",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:45.550Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 397
+    },
+    {
+      "id": "TC-10.1-05",
+      "pbi": "RF-10",
+      "us": "US-10.1",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:45.947Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — 403"
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 384
+    },
+    {
+      "id": "TC-10.1-06",
+      "pbi": "RF-10",
+      "us": "US-10.1",
+      "ac": "AC2",
+      "executedAt": "2026-12-03T14:42:46.331Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 362
+    },
+    {
+      "id": "TC-10.1-09",
+      "pbi": "RF-10",
+      "us": "US-10.1",
+      "ac": "AC3",
+      "executedAt": "2026-12-03T14:42:46.693Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — 5 / 509"
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 654
+    },
+    {
+      "id": "TC-10.2-01",
+      "pbi": "RF-10",
+      "us": "US-10.2",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:47.347Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 458
+    },
+    {
+      "id": "TC-10.2-02",
+      "pbi": "RF-10",
+      "us": "US-10.2",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:47.805Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 304
+    },
+    {
+      "id": "TC-10.3-02",
+      "pbi": "RF-10",
+      "us": "US-10.3",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:48.109Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 340
+    },
+    {
+      "id": "TC-10.3-03",
+      "pbi": "RF-10",
+      "us": "US-10.3",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:48.449Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — P002, P004"
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 475
+    },
+    {
+      "id": "TC-10.3-04",
+      "pbi": "RF-10",
+      "us": "US-10.3",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:48.924Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 319
+    },
+    {
+      "id": "TC-10.4-01",
+      "pbi": "RF-10",
+      "us": "US-10.4",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:49.243Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 370
+    },
+    {
+      "id": "TC-10.4-02",
+      "pbi": "RF-10",
+      "us": "US-10.4",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:49.613Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 1686
+    },
+    {
+      "id": "TC-10.4-03",
+      "pbi": "RF-10",
+      "us": "US-10.4",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:51.299Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 319
+    },
+    {
+      "id": "TC-10.5-01",
+      "pbi": "RF-10",
+      "us": "US-10.5",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:51.619Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 298
+    },
+    {
+      "id": "TC-10.5-02",
+      "pbi": "RF-10",
+      "us": "US-10.5",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:51.917Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — 401"
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 325
+    },
+    {
+      "id": "TC-10.5-03",
+      "pbi": "RF-10",
+      "us": "US-10.5",
+      "ac": "AC1",
+      "executedAt": "2026-12-03T14:42:52.242Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — 403, 403"
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 330
+    },
+    {
+      "id": "TC-10.5-04",
+      "pbi": "RF-10",
+      "us": "US-10.5",
+      "ac": "AC2",
+      "executedAt": "2026-12-03T14:42:52.572Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — only inventory1"
+        },
+        {
+          "n": 2,
+          "actual": "As expected — only sales"
+        },
+        {
+          "n": 3,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 333
+    },
+    {
+      "id": "TC-10.5-05",
+      "pbi": "RF-10",
+      "us": "US-10.5",
+      "ac": "AC3",
+      "executedAt": "2026-12-03T14:42:52.906Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 395
+    },
+    {
+      "id": "TC-10.5-07",
+      "pbi": "RF-10",
+      "us": "US-10.5",
+      "ac": "AC3",
+      "executedAt": "2026-12-03T14:42:53.301Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 413
+    },
+    {
+      "id": "TC-10.5-10",
+      "pbi": "RF-10",
+      "us": "US-10.5",
+      "ac": "AC4",
+      "executedAt": "2026-12-03T14:42:53.714Z",
+      "status": "PASS",
+      "failedStep": null,
+      "message": "",
+      "steps": [
+        {
+          "n": 0,
+          "actual": "Done"
+        },
+        {
+          "n": 1,
+          "actual": "As expected — 5 entries preserved"
+        },
+        {
+          "n": 2,
+          "actual": "As expected"
+        }
+      ],
+      "durationMs": 805
+    }
+  ]
+}

@@ -11,11 +11,12 @@ module.exports = [{
   pbi: 'RF-06', sprint: 'S3', backlog: 'US-06.4', id: 'US-06.4', name: 'Payment and sale completion',
   story: 'As a Cashier, I want to complete the transaction so that revenue and stock are recorded correctly.',
   acs: [
-    { id: 'AC1', text: 'The Cashier selects a payment method: Cash, Bank transfer/QR or Card (recorded only, no payment gateway — D-01).', rules: 'D-01, FR-POS-05' },
+    { id: 'AC1', text: 'The Cashier selects a payment method: Cash, Bank transfer/QR or Card (recorded only, no payment gateway — D-01), and may add an optional Customer ID.', rules: 'D-01, FR-POS-05' },
     { id: 'AC2', text: 'Given Cash, when the amount tendered is less than the total, completion is blocked; when it is greater than or equal to the total, the change due is shown.', rules: 'FR-POS-05' },
-    { id: 'AC3', text: 'Given every line has enough stock, when completing, a Completed receipt is created, stock is deducted exactly once and a SALE movement is recorded, all in one transaction.', rules: 'BR-07, FR-POS-06, FR-INV-04' },
+    { id: 'AC3', text: 'Given every line has enough stock, when completing, a COMPLETED receipt is created, stock is deducted exactly once and a SALE movement is recorded, all in one transaction.', rules: 'BR-07, FR-POS-06, FR-INV-04' },
     { id: 'AC4', text: 'Given one line lacks stock at commit time (e.g. another till just sold it), the whole transaction is rejected, no stock is deducted, and the short lines and remaining stock are shown.', rules: 'BR-06, BR-12, NFR-05' },
-    { id: 'AC5', text: 'Given a flaky network causes the request to be sent twice, only one receipt exists and stock is deducted once.', rules: 'BR-07, FR-POS-07, NFR-07' },
+    { id: 'AC5', text: 'Given the total changed since the cart was shown (price or promotion), the server answers 409 with the new total and the cashier confirms again; nothing is recorded until then.', rules: 'BR-17, FR-POS-04' },
+    { id: 'AC6', text: 'Given a flaky network causes the request to be sent twice (same idempotency key), only one receipt exists and stock is deducted once.', rules: 'BR-07, FR-POS-07, NFR-07' },
   ],
   cases: [
     {
@@ -66,7 +67,7 @@ module.exports = [{
       ],
       auto: async (ctx) => {
         ctx.at(1);
-        ctx.saw('cart total 45, tendered 20');
+        ctx.manual('cart shows tendered 20 against total 45');
         ctx.at(2);
         const r = await ctx.checkout([['P002', 1]], { paymentMethod: 'CASH', amountTendered: 20 });
         check(r.status === 400, `${show(r)} — sale completed although tendered 20 < total 45`);
@@ -102,7 +103,7 @@ module.exports = [{
       ],
       auto: async (ctx) => {
         ctx.at(1);
-        ctx.saw('change is computed by the client (UI check)');
+        ctx.manual('change due 5 shown before completing');
         ctx.at(2);
         const r = await ctx.checkout([['P002', 1]], { paymentMethod: 'CASH', amountTendered: 50 });
         check(r.status === 201, show(r));
@@ -163,7 +164,7 @@ module.exports = [{
       ],
       auto: async (ctx) => {
         await ctx.createUser('cashier1b', 'CASHIER', 'STORE_001');
-        ctx.at(1); ctx.saw('cart prepared');
+        ctx.at(1); ctx.manual('open cart in browser A (the API has no server-side cart)');
         ctx.at(2);
         const b = await ctx.checkout([['P004', 1]], {}, 'cashier1b');
         check(b.status === 201, show(b));
@@ -188,7 +189,7 @@ module.exports = [{
       ],
       auto: async (ctx) => {
         await ctx.createUser('cashier1b', 'CASHIER', 'STORE_001');
-        ctx.at(1); ctx.saw('cart prepared');
+        ctx.at(1); ctx.manual('open cart in browser A (the API has no server-side cart)');
         ctx.at(2);
         await ctx.checkout([['P002', 1], ['P004', 1]], {}, 'cashier1b');
         ctx.at(3, 'Denim 7, Rain Jacket 2');
@@ -237,7 +238,7 @@ module.exports = [{
       },
     },
     {
-      id: 'TC-06.4-12', ac: 'AC5', type: 'Integrity', name: 'The same sale sent three times creates one receipt',
+      id: 'TC-06.4-12', ac: 'AC6', type: 'Integrity', name: 'The same sale sent three times creates one receipt',
       description: 'Retries carrying the same idempotency key return the first receipt instead of creating new ones.',
       pre: need(FRESH_DATA, accounts('cashier1', 'manager1'), stock('Downtown', ["Baseball Cap", 50]), API_CLIENT), preExpect: READY,
       steps: [
@@ -255,7 +256,7 @@ module.exports = [{
       },
     },
     {
-      id: 'TC-06.4-13', ac: 'AC5', type: 'Integrity', name: 'Duplicate requests arriving in parallel deduct stock once',
+      id: 'TC-06.4-13', ac: 'AC6', type: 'Integrity', name: 'Duplicate requests arriving in parallel deduct stock once',
       description: 'Same as TC-06.4-12 but the duplicates arrive simultaneously (double click / network retry).',
       pre: need(FRESH_DATA, accounts('cashier1', 'manager1'), stock('Downtown', ["Baseball Cap", 50]), API_CLIENT), preExpect: READY,
       steps: [
@@ -269,6 +270,46 @@ module.exports = [{
         ctx.at(2, 'requests answered');
         const n = await storeCount(ctx); const q = await ctx.stock('STORE_001', 'P005');
         check(n === 1 && q === 49, `${n} receipts, Cap ${q}`);
+      },
+    },
+    {
+      id: 'TC-06.4-14', ac: 'AC1', type: 'Functional', name: 'An optional Customer ID is stored on the receipt',
+      description: 'The Customer ID entered at checkout is kept with the sale; without one the sale still completes.',
+      pre: need(FRESH_DATA, signedIn('cashier1', 'Checkout')), preExpect: READY,
+      steps: [
+        ['Sell 1 Baseball Cap (Card) with Customer ID "CUST-0042".', 'Sale completes; the receipt carries Customer ID CUST-0042.'],
+        ['Sell 1 Baseball Cap (Card) without a Customer ID.', 'Sale completes; no Customer ID on the receipt.'],
+      ],
+      auto: async (ctx) => {
+        ctx.at(1);
+        const a = await ctx.checkout([['P005', 1]], { paymentMethod: 'CARD', customerId: 'CUST-0042' });
+        check(a.status === 201 && a.body.receipt.customerId === 'CUST-0042', show(a));
+        ctx.at(2, 'CUST-0042 stored');
+        const b = await ctx.checkout([['P005', 1]], { paymentMethod: 'CARD' });
+        check(b.status === 201 && !b.body.receipt.customerId, show(b));
+        ctx.saw('completed, no Customer ID');
+      },
+    },
+    {
+      id: 'TC-06.4-15', ac: 'AC5', type: 'Negative', name: 'A changed total is reported (409) and nothing is recorded until the cashier confirms again',
+      description: 'The server recalculates the total at commit time and compares it with the total the cashier saw.',
+      pre: need(FRESH_DATA, accounts('cashier1', 'ho1'), stock('Downtown', ["Classic T-Shirt", 40]), API_CLIENT), preExpect: READY,
+      steps: [
+        ['As cashier1 put 1 Classic T-Shirt (15) in the cart; as ho1 change its price to 20 on Products.', 'Price 20 saved.'],
+        ['As cashier1 complete the sale (Card) with expectedTotal 15.', 'HTTP 409 "The total changed from 15 to 20"; no receipt; T-Shirt stock still 40.'],
+        ['Confirm again with total 20.', 'Sale completes with total 20; T-Shirt 39.'],
+      ],
+      auto: async (ctx) => {
+        ctx.at(1);
+        const p = await ctx.as('ho1').put('/api/products/P001', { price: 20 }); check(p.status === 200, show(p));
+        ctx.at(2, 'price 20');
+        const n0 = await storeCount(ctx);
+        const a = await ctx.checkout([['P001', 1]], { paymentMethod: 'CARD', expectedTotal: 15 });
+        check(a.status === 409 && a.body.total === 20 && (await storeCount(ctx)) === n0 && (await ctx.stock('STORE_001', 'P001')) === 40, show(a));
+        ctx.at(3, '409, new total 20');
+        const b = await ctx.checkout([['P001', 1]], { paymentMethod: 'CARD', expectedTotal: 20 });
+        check(b.status === 201 && b.body.receipt.total === 20 && (await ctx.stock('STORE_001', 'P001')) === 39, show(b));
+        ctx.saw('total 20, T-Shirt 39');
       },
     },
   ],
