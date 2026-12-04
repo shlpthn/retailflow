@@ -100,9 +100,12 @@ def load_runs():
 
 
 def load_bugs():
+    """(bugs, removed): `removed` holds bugs taken off the summary (e.g. won't be fixed and not presented).
+    They stay referenced in the Note column of the historical test runs that exposed them."""
     if not REGISTER.exists():
-        return []
-    return json.loads(REGISTER.read_text(encoding="utf-8"))["bugs"]
+        return [], []
+    reg = json.loads(REGISTER.read_text(encoding="utf-8"))
+    return reg["bugs"], reg.get("removed", [])
 
 
 def prerequisite(tc):
@@ -215,7 +218,14 @@ def build_testruns(stories, runs, bugs):
                 actual = {s["n"]: s["actual"] for s in res["steps"]}
                 for n, desc, exp in step_rows(tc):
                     note = ""
-                    if res["status"] in ("FAIL", "BLOCKED", "ERROR") and n == res["failedStep"]:
+                    if run.get("kind") == "retest":
+                        retested = [b for b in idx.get((res["id"], n), []) if b["id"] in {x["id"] for x in run.get("retest", [])}]
+                        failed_step = res["status"] != "PASS" and n == res["failedStep"]
+                        reached = res["status"] == "PASS" or n <= (res["failedStep"] or 0)
+                        if retested and reached:
+                            verdict = "still failing — Reopened" if failed_step else "passed — Closed"
+                            note = "\n".join(f"Re-test {b['id']}: {verdict}" for b in retested)
+                    if not note and res["status"] in ("FAIL", "BLOCKED", "ERROR") and n == res["failedStep"]:
                         found = idx.get((res["id"], n), [])
                         note = "\n".join(f"{b['id']} — {b['title']}" for b in found)
                         if not found:
@@ -240,7 +250,10 @@ def build_testruns(stories, runs, bugs):
 def build_bug_summary(runs, bugs):
     seen = defaultdict(list)  # bug id -> [(date, run)] where its step failed
     last_exec = {}            # (bug, ref) -> (date, run, failed_here, passed)
+    retests = defaultdict(list)  # bug id -> [(date, run, ok)] from re-test runs (US-11.4)
     for run in runs:
+        in_retest = {x["id"] for x in run.get("retest", [])} if run.get("kind") == "retest" else set()
+        outcome = defaultdict(list)
         for res in run["results"]:
             if res["status"] == "NOT_RUN":
                 continue
@@ -253,13 +266,18 @@ def build_bug_summary(runs, bugs):
                     last_exec[(b["id"], ref)] = (run["date"], run["run"], failed_here, res["status"] == "PASS")
                     if failed_here:
                         seen[b["id"]].append((run["date"], run["run"]))
+                    if b["id"] in in_retest:
+                        outcome[b["id"]].append(res["status"] == "PASS")
+        for bid, oks in outcome.items():
+            retests[bid].append((run["date"], run["run"], all(oks)))
     wb = Workbook()
     ws = wb.active
     ws.title = "Bug Summary"
     title(ws, 1, "RetailFlow — QC Bug Summary",
           f"{len(bugs)} bugs. Status follows the latest run that executed the linked step. Test case references give the step that exposes the bug.")
-    cols = ["Bug ID", "Title", "Severity", "PBI", "User Story", "AC ID", "Test Case(s)", "Found by", "First found", "Last seen", "Status", "Expected", "Actual", "Location", "Remarks"]
-    widths = [10, 44, 10, 8, 10, 10, 20, 12, 15, 15, 16, 30, 34, 26, 36]
+    cols = ["Bug ID", "Title", "Severity", "PBI", "User Story", "AC ID", "Test Case(s)", "Found by", "First found", "Last seen", "Re-tested", "Status", "Expected", "Actual", "Location", "Remarks"]
+    widths = [10, 44, 10, 8, 10, 10, 20, 12, 15, 15, 17, 16, 30, 34, 26, 36]
+    statuses = {}
     header(ws, 4, cols, widths)
     order = {"Critical": 0, "High": 1, "Medium": 2, "Low": 3}
     for r, b in enumerate(sorted(bugs, key=lambda b: (order[b["severity"]], b["id"])), start=5):
@@ -272,22 +290,46 @@ def build_bug_summary(runs, bugs):
             states = [s for s in (last_exec.get((b["id"], ref)) for ref in b["testCases"]) if s]
             latest = max((s[:2] for s in states), default=None)
             current = [s for s in states if s[:2] == latest]
+            rt = retests.get(b["id"], [])
             if b.get("testRemoved"):
                 status = "Open — test case removed"
             elif any(s[2] for s in current):
-                status = "Open"
+                status = "Reopened" if rt else "Open"
             elif current and all(s[3] for s in current):
-                status = "Fixed — verify"
+                status = "Closed" if any(ok for _, _, ok in rt) else "Fixed — verify"
             else:
                 status = "Open (not reached)"
         else:
-            found_by, first, last, status = "Exploratory", b.get("found", "—"), "—", "Open"
-        vals = [b["id"], b["title"], b["severity"], b["pbi"], b["us"], b["ac"], tcs or "—", found_by, first, last, status, b["expected"], b["actual"], b.get("where", ""), b.get("remarks", "")]
+            found_by, first, last, status, rt = "Exploratory", b.get("found", "—"), "—", "Open", []
+        statuses[b["id"]] = status
+        retested = "\n".join(f"{d} · Run {n} — {'Pass' if ok else 'Fail'}" for d, n, ok in rt) or "—"
+        vals = [b["id"], b["title"], b["severity"], b["pbi"], b["us"], b["ac"], tcs or "—", found_by, first, last, retested, status, b["expected"], b["actual"], b.get("where", ""), b.get("remarks", "")]
         for c, v in enumerate(vals, 1):
-            cell(ws, r, c, v, center=c in (1, 3, 4, 5, 6, 8, 9, 10, 11), bold=(c == 1))
+            cell(ws, r, c, v, center=c in (1, 3, 4, 5, 6, 8, 9, 10, 11, 12), bold=(c == 1))
         ws.row_dimensions[r].height = height(b["title"], tcs, b["actual"], b["expected"], b.get("remarks", ""), widths=[44, 20, 34, 30, 36])
     ws.freeze_panes = "C5"
     ws.auto_filter.ref = f"A4:{get_column_letter(len(cols))}{len(bugs) + 4}"
+
+    # One sheet per re-test run (US-11.4): which resolved bugs were re-tested and with what result.
+    by_id = {b["id"]: b for b in bugs}
+    for run in runs:
+        if run.get("kind") != "retest":
+            continue
+        rs = wb.create_sheet(f"Re-test {run['date']} R{run['run']}")
+        title(rs, 1, f"Re-test of resolved defects — {run['date']} · Run {run['run']}",
+              f"{len(run.get('retest', []))} bugs whose linked steps passed in the previous runs, re-executed on build {run.get('build', '')}.")
+        rcols = ["Bug ID", "Title", "Severity", "Test Case (step)", "Re-test result", "Status now"]
+        header(rs, 4, rcols, [10, 50, 10, 22, 16, 16])
+        results = {x["id"]: x for x in run["results"]}
+        for r, item in enumerate(run.get("retest", []), start=5):
+            b = by_id.get(item["id"], {"title": "", "severity": ""})
+            res = [results.get(ref.split("#")[0]) for ref in item["refs"]]
+            ok = all(x and x["status"] == "PASS" for x in res)
+            refs = "\n".join(ref.replace("#", " (step ") + ")" if "#" in ref else ref for ref in item["refs"])
+            for c, v in enumerate([item["id"], b["title"], b["severity"], refs, "Pass" if ok else "Fail", statuses.get(item["id"], "")], 1):
+                cell(rs, r, c, v, center=c != 2, bold=(c == 1))
+            rs.row_dimensions[r].height = height(b["title"], refs, widths=[50, 22])
+        rs.freeze_panes = "B5"
     out = TESTRUN / "Bug_Summary.xlsx"
     wb.save(out)
     return out
@@ -296,12 +338,12 @@ def build_bug_summary(runs, bugs):
 def main():
     stories = load_catalog()
     runs = load_runs()
-    bugs = load_bugs()
+    bugs, removed = load_bugs()
     print("wrote", build_testcases(stories).relative_to(ROOT))
     if not runs:
         print("no recorded runs in qc/runs — TestRun files not built")
         return 0
-    files, unmapped = build_testruns(stories, runs, bugs)
+    files, unmapped = build_testruns(stories, runs, bugs + removed)
     for p in files:
         print("wrote", p.relative_to(ROOT))
     if unmapped:

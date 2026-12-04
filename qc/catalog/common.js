@@ -44,6 +44,9 @@ const history = async (ctx, user, query = '') => (await ctx.as(user).get(`/api/s
 const historyIds = (r) => ((r.body && (r.body.transactions || r.body.sales)) || []).map((s) => s.id);
 const receiptsOf = async (ctx, storeId) => (await ctx.as('ho1').get(`/api/sales/history?storeId=${storeId}&limit=100`)).body.transactions;
 
+// ---- RF-07 helpers (reprint API assumed by the retired TC-07.2-08 … 11; not in the BRS as-built) ----
+const RF07 = { reprint: (id) => `/api/sales/${id}/reprint` };
+
 // ---- RF-08 helpers (current API: /api/stock-requests, /api/transfers) -----------
 const RF08 = {
   requests: '/api/stock-requests',
@@ -57,6 +60,8 @@ const RF08 = {
   receive: (id) => `/api/transfers/${id}/receive`,
   cancelOrder: (id) => `/api/transfers/${id}/cancel`,
   unfulfillable: (id) => `/api/transfers/${id}/unfulfillable`,
+  factoryOrders: '/api/transfers/factory-orders',
+  receiveFactory: (id) => `/api/transfers/factory-orders/${id}/receive`,
   adjust: '/api/inventory/adjust',
 };
 // Current status names → BA enums (the raw names are checked in TC-08.8-03).
@@ -157,7 +162,7 @@ const num = (v) => Math.round(v * 100) / 100;
 module.exports = {
   FRESH, API, STOCK, PROMO_SEED, PRE_EXPECT, pre,
   need, FRESH_DATA, signedIn, accounts, stock, API_CLIENT, PROMO_ON, PROMO_OFF, READY,
-  history, historyIds, receiptsOf,
+  history, historyIds, receiptsOf, RF07,
   RF08, nReq, nOrd, submitRequest, getRequest, issueOrder, ordersFor, issuedOrder, inTransitOrder, thirdStore, missingRoute,
   PROMO, DAY, at, isoDay, createPromo, endEarly, promoById, sellWithCode,
   REPORT, salesReport, historyTotals, seedSales, num,

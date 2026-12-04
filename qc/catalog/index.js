@@ -3,9 +3,11 @@
 const stories = [
   ...require('./rf-06'),
   ...require('./rf-07'),
+  ...require('./rf-07-2'),
   ...require('./rf-08'),
   ...require('./rf-09'),
   ...require('./rf-10'),
+  ...require('./rf-11'),
 ];
 
 // Sanity checks so a broken catalog fails loudly instead of producing a wrong workbook.

@@ -6,7 +6,7 @@ const {
 } = require('./common');
 
 const S = { pbi: 'RF-10', sprint: 'S5', backlog: 'RF-10' };
-const NOTE = 'No report API exists yet; while the report screen/API is missing the automated run reads the Sales screen figures (GET /api/sales).';
+const NOTE = 'Automated run reads the report API (GET /api/reports/…), which the report screen calls.';
 const stockRows = async (ctx, user, q = '') => (await ctx.as(user).get(`/api/inventory${q ? '?' + q : ''}`)).body.rows;
 const issueAndShip = async (ctx, req) => {
   await ctx.as('ho1').post(`/api/stock-requests/${req.id}/approve`, { fulfillmentType: 'TRANSFER', sourceStoreId: 'STORE_002' });
@@ -19,14 +19,15 @@ module.exports = [
     ...S, id: 'US-10.1', name: 'Sales report',
     story: 'As an HO Manager, I want to compare store revenue over a period to evaluate performance.',
     acs: [
-      { id: 'AC1', text: 'Parameters: date range (default last 7 days), store (HO: all or selected; Store Manager: fixed to own store), group by day / week / month.', rules: 'FR-RPT-01, §2.2 REPORT_VIEW' },
-      { id: 'AC2', text: 'Metrics: receipt count, gross revenue, total discount, net revenue, average receipt value; all figures come from completed sales.', rules: 'FR-RPT-01, BR-17' },
-      { id: 'AC3', text: 'Figures match the sum of receipts in sales history with the same filters.', rules: 'FR-RPT-01, BR-09' },
+      { id: 'AC1', text: 'Filters: date range (default last 7 days), store (HO: all or one; Store Manager: fixed to the own store) and group by day / week / month; only HO Manager and Store Manager can open it.', rules: 'FR-RPT-01, §2.2 REPORT_VIEW' },
+      { id: 'AC2', text: 'KPI tiles: receipts, gross revenue, total discount, net revenue and average receipt.', rules: 'FR-RPT-01, BR-17' },
+      { id: 'AC3', text: 'A table shows the figures per period; an empty period shows "No sales in this period."', rules: 'FR-RPT-01' },
+      { id: 'AC4', text: 'Figures come from completed sales only and match sales history with the same filters; a Store Manager asking for another store gets 403.', rules: 'FR-RPT-01, BR-02, BR-09' },
     ],
     cases: [
       {
         id: 'TC-10.1-01', ac: 'AC1', type: 'Functional', name: 'Date range defaults to the last 7 days and can be changed',
-        description: 'Range parameter and its default.', pre: need(FRESH_DATA, accounts('manager1'), "Two completed sales at Downtown Store made today, and one Downtown sale dated 8 days ago (back-dated in the test database)."), preExpect: READY, notes: NOTE,
+        description: 'Range parameter and its default.', pre: need(FRESH_DATA, accounts('manager1'), "One completed sale at Downtown Store made today, and one Downtown sale dated 8 days ago (back-dated in the test database)."), preExpect: READY, notes: NOTE,
         steps: [
           ['As manager1 open the sales report without changing the range.', 'Range = last 7 days; receipt count 1.'],
           ['Set the range to the last 10 days.', 'Receipt count 2.'],
@@ -43,7 +44,7 @@ module.exports = [
       {
         id: 'TC-10.1-02', ac: 'AC1', type: 'Functional', name: 'Group by day, week or month',
         description: 'Bucketing of the report.', pre: need(FRESH_DATA, accounts('manager1'), "Two completed sales at Downtown Store made today, and one Downtown sale dated 40 days ago (back-dated in the test database)."), preExpect: READY, notes: NOTE,
-        steps: [['As manager1 set range = last 60 days and group by Month.', 'Two monthly buckets labelled yyyy-MM.'], ['Group by Day.', 'Two daily buckets labelled yyyy-MM-dd.']],
+        steps: [['As manager1 set range = last 60 days and group by Month.', 'Two monthly buckets labelled yyyy-MM.'], ['Group by Day, then by Week.', 'Day: two daily buckets labelled yyyy-MM-dd. Week: two weekly buckets labelled yyyy-Www.']],
         auto: async (ctx) => {
           await ctx.checkout([['P001', 1]]); await ctx.checkout([['P005', 1]]); const old = (await ctx.checkout([['P003', 1]])).body.receipt;
           await ctx.ageStored('sales', old.id, 40 * 24); ctx.tokens = {};
@@ -52,6 +53,11 @@ module.exports = [
           const keys = m.map((b) => b.period || b.month || b.day || b.key);
           check(m.length === 2 && keys.every((k) => /^\d{4}-\d{2}$/.test(k)), `group by month → ${JSON.stringify(keys)}`);
           ctx.at(2, JSON.stringify(keys));
+          const per = async (g) => ((await salesReport(ctx, 'manager1', `from=${isoDay(-60)}&to=${isoDay(0)}&groupBy=${g}`)).data.buckets || []).map((b) => b.period);
+          const d = await per('day'); const w = await per('week');
+          check(d.length === 2 && d.every((k) => /^\d{4}-\d{2}-\d{2}$/.test(k)), `group by day → ${JSON.stringify(d)}`);
+          check(w.length === 2 && w.every((k) => /^\d{4}-W\d{2}$/.test(k)), `group by week → ${JSON.stringify(w)}`);
+          ctx.saw(`day ${JSON.stringify(d)}, week ${JSON.stringify(w)}`);
         },
       },
       {
@@ -65,7 +71,7 @@ module.exports = [
         },
       },
       {
-        id: 'TC-10.1-04', ac: 'AC1', type: 'Security', name: 'Store Manager is fixed to the own store',
+        id: 'TC-10.1-04', ac: 'AC4', type: 'Security', name: 'Store Manager is fixed to the own store',
         description: 'SM cannot open another store\'s report.', pre: need(FRESH_DATA, accounts('manager1'), "Completed sales at Downtown Store by cashier1: 2 Classic T-Shirts; 1 Running Sneakers with 2 Baseball Caps; 1 Rain Jacket — 199 in total.", "Completed sales at Uptown Store by cashier2 (an Uptown cashier created by admin1): 3 Denim Jeans; 2 Rain Jackets with 1 Classic T-Shirt — 310 in total. No promotion code used.", API_CLIENT), preExpect: READY, notes: NOTE,
         steps: [['As manager1 open the sales report and try to choose Uptown (or send the report request with storeId=STORE_002).', 'Store selector is fixed to Downtown; the request returns 403 with no Uptown figures.']],
         auto: async (ctx) => {
@@ -101,7 +107,7 @@ module.exports = [
         },
       },
       {
-        id: 'TC-10.1-07', ac: 'AC2', type: 'Functional', name: 'Only completed sales are counted',
+        id: 'TC-10.1-07', ac: 'AC4', type: 'Functional', name: 'Only completed sales are counted',
         description: 'Rejected checkouts never reach the report.', pre: need(FRESH_DATA, accounts('manager1'), "At Downtown Store cashier1 completed two sales (1 Classic T-Shirt; 2 Baseball Caps) and had two attempts rejected (9 Rain Jackets — not enough stock; an empty cart)."), preExpect: READY, notes: NOTE,
         steps: [['As manager1 open the sales report.', 'Receipt count 2, net revenue 39.']],
         auto: async (ctx) => {
@@ -110,7 +116,7 @@ module.exports = [
         },
       },
       {
-        id: 'TC-10.1-08', ac: 'AC3', type: 'Functional', name: 'Store report totals equal the sum of that store\'s sales history',
+        id: 'TC-10.1-08', ac: 'AC4', type: 'Functional', name: 'Store report totals equal the sum of that store\'s sales history',
         description: 'Reconciliation of report vs history for a Store Manager.', pre: need(FRESH_DATA, accounts('manager1'), "Completed sales at Downtown Store by cashier1: 2 Classic T-Shirts; 1 Running Sneakers with 2 Baseball Caps; 1 Rain Jacket — 199 in total.", "Completed sales at Uptown Store by cashier2 (an Uptown cashier created by admin1): 3 Denim Jeans; 2 Rain Jackets with 1 Classic T-Shirt — 310 in total. No promotion code used."), preExpect: READY, notes: NOTE,
         steps: [['As manager1 open Sales history and add up the receipts (count, totals).', '3 receipts, 199.'], ['Open the sales report with the same range.', 'Receipt count 3 and net revenue 199 — identical.']],
         auto: async (ctx) => {
@@ -121,7 +127,7 @@ module.exports = [
         },
       },
       {
-        id: 'TC-10.1-09', ac: 'AC3', type: 'Functional', name: 'Chain report totals equal the sum of every store\'s sales history',
+        id: 'TC-10.1-09', ac: 'AC4', type: 'Functional', name: 'Chain report totals equal the sum of every store\'s sales history',
         description: 'Reconciliation for HO across the chain.', pre: need(FRESH_DATA, accounts('ho1'), "Completed sales at Downtown Store by cashier1: 2 Classic T-Shirts; 1 Running Sneakers with 2 Baseball Caps; 1 Rain Jacket — 199 in total.", "Completed sales at Uptown Store by cashier2 (an Uptown cashier created by admin1): 3 Denim Jeans; 2 Rain Jackets with 1 Classic T-Shirt — 310 in total. No promotion code used."), preExpect: READY, notes: NOTE,
         steps: [['As ho1 add up Sales history of Downtown and Uptown.', '5 receipts, 509.'], ['Open the sales report for All stores.', 'Receipt count 5 and net revenue 509 — identical.']],
         auto: async (ctx) => {
@@ -131,6 +137,13 @@ module.exports = [
           check(d.receiptCount === 5 && num(d.netRevenue) === 509, `report ${d.receiptCount} / ${d.netRevenue} (covers ${d.storeId} only)`);
         },
       },
+      {
+        id: 'TC-10.1-10', ac: 'AC3', type: 'UI', name: 'A period without sales shows "No sales in this period."',
+        description: 'Manual UI check of the report table.', pre: need(FRESH_DATA, accounts('manager1')), preExpect: READY,
+        steps: [
+          ['As manager1 open Reports and choose a date range in the future (tomorrow to tomorrow).', 'The KPI tiles show 0 receipts and 0.00 revenue; the table shows "No sales in this period."'],
+        ],
+      },
     ],
   },
 
@@ -138,10 +151,13 @@ module.exports = [
   {
     ...S, id: 'US-10.2', name: 'Best-selling products',
     story: 'As a Store Manager / HO Manager, I want to see the top-selling products to prioritise replenishment.',
-    acs: [{ id: 'AC1', text: 'Top 10 by quantity or net revenue, by date range and store.', rules: 'FR-RPT-02' }],
+    acs: [
+      { id: 'AC1', text: 'The Sales page shows the top 5 products of the store by quantity sold.', rules: 'FR-RPT-02' },
+      { id: 'AC2', text: '[API only] The best-sellers API returns the top 10 by quantity or net revenue for a date range and store.', rules: 'FR-RPT-02' },
+    ],
     cases: [
       {
-        id: 'TC-10.2-01', ac: 'AC1', type: 'Functional', name: 'Top 10 products by quantity',
+        id: 'TC-10.2-01', ac: 'AC2', type: 'Functional', name: 'Top 10 products by quantity',
         description: 'Ranking and the limit of 10.', pre: need(FRESH_DATA, accounts('manager1'), "Seven extra products created by ho1 (12 products in total), all stocked at Downtown Store.", "Sales by cashier1 at Downtown Store: product number k sold in quantity k, for k = 1 … 12."), preExpect: READY, notes: NOTE,
         steps: [['As manager1 open Best sellers ranked by quantity.', 'Exactly 10 rows, quantities 12, 11, … , 3.']],
         auto: async (ctx) => {
@@ -156,7 +172,7 @@ module.exports = [
         },
       },
       {
-        id: 'TC-10.2-02', ac: 'AC1', type: 'Functional', name: 'Top products ranked by net revenue',
+        id: 'TC-10.2-02', ac: 'AC2', type: 'Functional', name: 'Top products ranked by net revenue',
         description: 'The revenue ranking differs from the quantity ranking.', pre: need(FRESH_DATA, accounts('manager1'), "Sales by cashier1 at Downtown Store: 1 Rain Jacket (80) and 5 Baseball Caps (60)."), preExpect: READY, notes: NOTE,
         steps: [['As manager1 open Best sellers ranked by net revenue.', 'Rain Jacket first (80), Baseball Cap second (60).']],
         auto: async (ctx) => {
@@ -167,7 +183,7 @@ module.exports = [
         },
       },
       {
-        id: 'TC-10.2-03', ac: 'AC1', type: 'Functional', name: 'Best sellers respect the store filter',
+        id: 'TC-10.2-03', ac: 'AC2', type: 'Functional', name: 'Best sellers respect the store filter',
         description: 'Only the chosen store\'s sales are ranked.', pre: need(FRESH_DATA, accounts('ho1'), "Completed sales at Downtown Store by cashier1: 2 Classic T-Shirts; 1 Running Sneakers with 2 Baseball Caps; 1 Rain Jacket — 199 in total.", "Completed sales at Uptown Store by cashier2 (an Uptown cashier created by admin1): 3 Denim Jeans; 2 Rain Jackets with 1 Classic T-Shirt — 310 in total. No promotion code used."), preExpect: READY, notes: NOTE,
         steps: [['As ho1 open Best sellers for store Uptown.', 'Denim Jeans 3, Rain Jacket 2, Classic T-Shirt 1 — no Downtown-only products.']],
         auto: async (ctx) => {
@@ -179,6 +195,19 @@ module.exports = [
           ctx.saw(names.join(', '));
         },
       },
+      {
+        id: 'TC-10.2-04', ac: 'AC1', type: 'Functional', name: 'Sales page shows the top 5 products by quantity',
+        description: 'Top-5 best sellers of the store on the Sales page.', pre: need(FRESH_DATA, accounts('manager1'), "Sales by cashier1 at Downtown Store: Classic T-Shirt x5, Baseball Cap x4, Rain Jacket x3, Running Sneakers x2, Denim Jeans x1."), preExpect: READY,
+        steps: [['As manager1 open the Sales page.', 'Best sellers: Classic T-Shirt 5, Baseball Cap 4, Rain Jacket 3, Running Sneakers 2, Denim Jeans 1 — in that order.']],
+        auto: async (ctx) => {
+          for (const [p, q] of [['P001', 5], ['P005', 4], ['P004', 3], ['P003', 2], ['P002', 1]]) await ctx.checkout([[p, q]], { paymentMethod: 'CARD' });
+          ctx.at(1);
+          const b = (((await ctx.as('manager1').get('/api/sales?storeId=STORE_001')).body || {}).summary || {}).bestSellers || [];
+          const got = b.map((x) => `${x.name} ${x.qty}`);
+          check(JSON.stringify(got) === JSON.stringify(['Classic T-Shirt 5', 'Baseball Cap 4', 'Rain Jacket 3', 'Running Sneakers 2', 'Denim Jeans 1']), got.join(', '));
+          ctx.saw(got.join(', '));
+        },
+      },
     ],
   },
 
@@ -187,8 +216,8 @@ module.exports = [
     ...S, id: 'US-10.3', name: 'Stock and low-stock report',
     story: 'As an HO Manager, I want to see stock and low-stock items for every store to coordinate transfers.',
     acs: [
-      { id: 'AC1', text: 'Stock table by product × store (HO) or by product (Store Manager); filter by category, low-stock only, zero stock.', rules: 'FR-RPT-03, BR-19, §2.2 REPORT_VIEW' },
-      { id: 'AC2', text: 'The dashboard shows the number of low-stock products per store.', rules: 'BR-19, US-05.5' },
+      { id: 'AC1', text: "On screen: Inventory lists the store's stock with its minimum level and flags low-stock (quantity ≤ minimum) and out-of-stock rows; the dashboard shows the low-stock count per store.", rules: 'BR-19, FR-RPT-03' },
+      { id: 'AC2', text: '[API only] The stock API filters low-stock only and zero stock, gives HO a product × store table, and refuses another store to a Store Manager (403).', rules: 'FR-RPT-03, §2.2 REPORT_VIEW' },
     ],
     cases: [
       {
@@ -213,7 +242,7 @@ module.exports = [
         },
       },
       {
-        id: 'TC-10.3-03', ac: 'AC1', type: 'Functional', name: 'Filters: low-stock only and zero stock',
+        id: 'TC-10.3-03', ac: 'AC2', type: 'Functional', name: 'Filters: low-stock only and zero stock',
         description: 'Narrowing the stock report.', pre: need(FRESH_DATA, accounts('manager1'), "Downtown Store stock: Denim Jeans 8 (minimum level 10); Rain Jacket sold out (0 left)."), preExpect: READY,
         steps: [['As manager1 tick "Low stock only".', 'Only Denim Jeans (8) and Rain Jacket (0).'], ['Tick "Zero stock" instead.', 'Only Rain Jacket.']],
         auto: async (ctx) => {
@@ -224,7 +253,7 @@ module.exports = [
         },
       },
       {
-        id: 'TC-10.3-04', ac: 'AC1', type: 'Functional', name: 'HO stock report is a product × store table',
+        id: 'TC-10.3-04', ac: 'AC2', type: 'Functional', name: 'HO stock report is a product × store table',
         description: 'Chain-wide matrix for HO.', pre: need(FRESH_DATA, accounts('ho1'), "Denim Jeans (barcode 0002): 8 units at Downtown Store and 25 at Uptown Store, minimum level 10 at both."), preExpect: READY,
         steps: [['As ho1 open the stock report without choosing a store.', 'One row per product with a column per store, e.g. Denim Jeans: Downtown 8 (low), Uptown 25.']],
         auto: async (ctx) => {
@@ -233,7 +262,7 @@ module.exports = [
         },
       },
       {
-        id: 'TC-10.3-05', ac: 'AC1', type: 'Security', name: 'Store Manager cannot open another store\'s stock report',
+        id: 'TC-10.3-05', ac: 'AC2', type: 'Security', name: 'Store Manager cannot open another store\'s stock report',
         description: 'Store scope for the stock report.', pre: need(FRESH_DATA, accounts('manager1'), API_CLIENT), preExpect: READY,
         steps: [['As manager1 request the Uptown stock report (GET /api/inventory?storeId=STORE_002).', 'HTTP 403; no Uptown rows.']],
         auto: async (ctx) => {
@@ -241,7 +270,7 @@ module.exports = [
         },
       },
       {
-        id: 'TC-10.3-06', ac: 'AC2', type: 'Functional', name: 'Dashboard low-stock count per store matches the stock report',
+        id: 'TC-10.3-06', ac: 'AC1', type: 'Functional', name: 'Dashboard low-stock count per store matches the stock report',
         description: 'Counts shown to HO on the dashboard.', pre: need(FRESH_DATA, accounts('ho1'), "Downtown Store below minimum in the demo data: Denim Jeans 8 (minimum 10) and Rain Jacket 3 (minimum 5).", "Uptown Store: cashier2 (an Uptown cashier created by admin1) sold all 5 Running Sneakers."), preExpect: READY,
         steps: [['As ho1 open Home / Dashboard and read the low-stock count per store.', 'Downtown 2 (Denim Jeans, Rain Jacket); Uptown 1 (Sneakers) — same as the flagged rows of each store.']],
         auto: async (ctx) => {
@@ -259,12 +288,14 @@ module.exports = [
   {
     ...S, id: 'US-10.4', name: 'Transfer report',
     story: 'As an HO Manager, I want to see transfers by status and stuck transfers to resolve bottlenecks.',
-    acs: [{ id: 'AC1', text: 'Count requests and transfer orders by status and store pair; list requests Submitted for more than 24 hours, and orders Issued for more than 24 hours or In Transit for more than 48 hours [Assumption].', rules: 'FR-RPT-04, OI-11' }],
+    acs: [
+      { id: 'AC1', text: 'Count requests and transfers by status and store pair; list requests REQUESTED for more than 24 hours, transfers PENDING_DISPATCH for more than 24 hours and IN_TRANSIT for more than 48 hours; HO Manager only.', rules: 'FR-RPT-04' },
+    ],
     cases: [
       {
         id: 'TC-10.4-01', ac: 'AC1', type: 'Functional', name: 'Counts of requests and orders by status and store pair',
-        description: 'Transfer report summary.', pre: need(FRESH_DATA, accounts('ho1'), "Three Denim Jeans requests from manager1: one rejected by ho1, one issued from Uptown, and one issued, dispatched and received."), preExpect: READY,
-        steps: [['As ho1 open the transfer report.', 'Requests: Rejected 1, In Progress 1, Completed 1. Orders Uptown → Downtown: Issued 1, Received 1.']],
+        description: 'Transfer report summary.', pre: need(FRESH_DATA, accounts('ho1'), "Three Denim Jeans requests from manager1: one rejected by ho1, one approved as a transfer from Uptown, and one approved, dispatched and received."), preExpect: READY,
+        steps: [['As ho1 open the transfer report.', 'Requests: REJECTED 1, FULFILLMENT_PENDING 1, COMPLETED 1. Orders Uptown → Downtown: PENDING_DISPATCH 1, COMPLETED 1.']],
         auto: async (ctx) => {
           const mk = async (q) => (await submitRequest(ctx, [['P002', q]])).body;
           const a = await mk(1); const b = await mk(2); const c = await mk(3);
@@ -275,8 +306,8 @@ module.exports = [
       },
       {
         id: 'TC-10.4-02', ac: 'AC1', type: 'Boundary', name: 'Stuck lists use the 24 h / 48 h thresholds',
-        description: 'Records just under and just over each threshold.', pre: need(FRESH_DATA, accounts('ho1'), "Transfer records back-dated in the test database: requests Submitted 25 h and 23 h ago; orders Issued 25 h and 23 h ago; orders In Transit for 49 h and 47 h."), preExpect: READY,
-        steps: [['As ho1 open the transfer report, stuck section.', 'Listed: request 25 h, order Issued 25 h, order In Transit 49 h. Not listed: the 23 h, 23 h and 47 h records.']],
+        description: 'Records just under and just over each threshold.', pre: need(FRESH_DATA, accounts('ho1'), "Transfer records back-dated in the test database: requests REQUESTED 25 h and 23 h ago; orders PENDING_DISPATCH 25 h and 23 h ago; orders IN_TRANSIT for 49 h and 47 h."), preExpect: READY,
+        steps: [['As ho1 open the transfer report, stuck section.', 'Listed: request 25 h, order PENDING_DISPATCH 25 h, order IN_TRANSIT 49 h. Not listed: the 23 h, 23 h and 47 h records.']],
         auto: async (ctx) => {
           const mk = async () => (await submitRequest(ctx, [['P002', 1]])).body;
           const r25 = await mk(); const r23 = await mk(); const o25 = await issueAndShip(ctx, await mk()); const o23 = await issueAndShip(ctx, await mk());
@@ -306,14 +337,14 @@ module.exports = [
     ...S, id: 'US-10.5', name: 'View audit log',
     story: 'As a Store Manager / HO Manager / Admin, I want to look up who did what and when to investigate discrepancies.',
     acs: [
-      { id: 'AC1', text: 'Each entry has time, user, role, store, action, object (type + ID), before / after values (if any), result, IP.', rules: 'FR-AUD-01, §7.3 AUDIT_LOG' },
-      { id: 'AC2', text: 'Filter by date range, user, action type, object.', rules: 'FR-AUD-02' },
-      { id: 'AC3', text: 'Scope: Store Manager — own store; HO — whole chain; Admin — administration actions only (sign-in, users, roles, stores).', rules: 'FR-AUD-02, §2.2 AUDIT_VIEW' },
-      { id: 'AC4', text: 'No edit / delete of audit entries via UI or API.', rules: 'BR-18, FR-AUD-03, NFR-12' },
+      { id: 'AC1', text: 'The Audit Log shows the latest 200 entries, newest first, with a text filter.', rules: 'FR-AUD-02' },
+      { id: 'AC2', text: 'Scope: Store Manager — own store; HO Manager — whole chain; System Admin — administration actions only (sign-in, users, roles, stores); other roles are refused.', rules: 'FR-AUD-02, §2.2 AUDIT_VIEW' },
+      { id: 'AC3', text: '[API only] Each entry has time, user, role, store, action, object, before / after values, result and IP; the API filters by date range, user, action and object, with paging.', rules: 'FR-AUD-01, §7.3 AUDIT_LOG' },
+      { id: 'AC4', text: 'Audit entries cannot be edited or deleted through the UI or API; a Store Manager opens the log at #/audit.', rules: 'BR-18, FR-AUD-03, NFR-12' },
     ],
     cases: [
       {
-        id: 'TC-10.5-01', ac: 'AC1', type: 'Functional', name: 'Audit entry contains every required field',
+        id: 'TC-10.5-01', ac: 'AC3', type: 'Functional', name: 'Audit entry contains every required field',
         description: 'Content of one entry.', pre: need(FRESH_DATA, accounts('ho1'), "inventory1 has received 5 Classic T-Shirts at Downtown Store."), preExpect: READY,
         steps: [['As ho1 open the Audit Log and open the stock-receipt entry.', 'Time, user, role, store, action, object type and ID, before / after quantity, result (Success) and IP are all shown.']],
         auto: async (ctx) => {
@@ -325,7 +356,7 @@ module.exports = [
         },
       },
       {
-        id: 'TC-10.5-02', ac: 'AC1', type: 'Functional', name: 'Successful and failed sign-ins are recorded',
+        id: 'TC-10.5-02', ac: 'AC3', type: 'Functional', name: 'Successful and failed sign-ins are recorded',
         description: 'Sign-in is an audited action (US-01.1 AC5).', pre: need(FRESH_DATA, accounts('cashier1', 'admin1')), preExpect: READY,
         steps: [['Sign in as cashier1; sign out; try to sign in as cashier1 with a wrong password.', 'Second attempt fails with "Invalid credentials".'], ['As admin1 open the Audit Log.', 'One successful and one failed sign-in entry for cashier1.']],
         auto: async (ctx) => {
@@ -334,7 +365,7 @@ module.exports = [
         },
       },
       {
-        id: 'TC-10.5-03', ac: 'AC1', type: 'Security', name: 'Denied requests are recorded with result DENIED',
+        id: 'TC-10.5-03', ac: 'AC3', type: 'Security', name: 'Denied requests are recorded with result DENIED',
         description: 'Wrong-role and wrong-store attempts leave a trace.', pre: need(FRESH_DATA, accounts('cashier1', 'manager1', 'ho1'), API_CLIENT), preExpect: READY,
         steps: [['As cashier1 send POST /api/products; as manager1 send GET /api/inventory?storeId=STORE_002.', 'Both return 403.'], ['As ho1 open the Audit Log.', 'Two entries with result DENIED naming the user and the target.']],
         auto: async (ctx) => {
@@ -343,7 +374,7 @@ module.exports = [
         },
       },
       {
-        id: 'TC-10.5-04', ac: 'AC2', type: 'Functional', name: 'Filter the audit log by user, action type and date range',
+        id: 'TC-10.5-04', ac: 'AC3', type: 'Functional', name: 'Filter the audit log by user, action type and date range',
         description: 'Narrowing the audit log.', pre: need(FRESH_DATA, accounts('ho1'), "Recent activity: inventory1 received stock, cashier1 made a sale and ho1 renamed a product."), preExpect: READY,
         steps: [['As ho1 filter by user inventory1.', 'Only inventory1\'s entries.'], ['Filter by action "sale".', 'Only sale entries.'], ['Filter by date range tomorrow.', 'No entries.']],
         auto: async (ctx) => {
@@ -355,7 +386,7 @@ module.exports = [
         },
       },
       {
-        id: 'TC-10.5-05', ac: 'AC3', type: 'Security', name: 'Store Manager sees only own-store entries',
+        id: 'TC-10.5-05', ac: 'AC2', type: 'Security', name: 'Store Manager sees only own-store entries',
         description: 'Audit scope for SM.', pre: need(FRESH_DATA, accounts('manager1'), "Completed sales at Downtown Store by cashier1: 2 Classic T-Shirts; 1 Running Sneakers with 2 Baseball Caps; 1 Rain Jacket — 199 in total.", "Completed sales at Uptown Store by cashier2 (an Uptown cashier created by admin1): 3 Denim Jeans; 2 Rain Jackets with 1 Classic T-Shirt — 310 in total. No promotion code used."), preExpect: READY,
         steps: [['As manager1 open the Audit Log.', 'Entries are shown, all for Downtown; no Uptown or administration entries.']],
         auto: async (ctx) => {
@@ -365,7 +396,7 @@ module.exports = [
         },
       },
       {
-        id: 'TC-10.5-06', ac: 'AC3', type: 'Functional', name: 'HO Manager sees entries of the whole chain',
+        id: 'TC-10.5-06', ac: 'AC2', type: 'Functional', name: 'HO Manager sees entries of the whole chain',
         description: 'Audit scope for HO.', pre: need(FRESH_DATA, accounts('ho1'), "Completed sales at Downtown Store by cashier1: 2 Classic T-Shirts; 1 Running Sneakers with 2 Baseball Caps; 1 Rain Jacket — 199 in total.", "Completed sales at Uptown Store by cashier2 (an Uptown cashier created by admin1): 3 Denim Jeans; 2 Rain Jackets with 1 Classic T-Shirt — 310 in total. No promotion code used."), preExpect: READY,
         steps: [['As ho1 open the Audit Log.', 'Entries for both Downtown and Uptown are listed.']],
         auto: async (ctx) => {
@@ -375,7 +406,7 @@ module.exports = [
         },
       },
       {
-        id: 'TC-10.5-07', ac: 'AC3', type: 'Security', name: 'System Admin sees administration actions only',
+        id: 'TC-10.5-07', ac: 'AC2', type: 'Security', name: 'System Admin sees administration actions only',
         description: 'Separation of duties: no sales or stock entries for Admin.', pre: need(FRESH_DATA, accounts('admin1'), "Recent activity: cashier1 made a sale, inventory1 received stock and admin1 created a user."), preExpect: READY,
         steps: [['As admin1 open the Audit Log.', 'Only administration entries (user creation, sign-ins); no sale or stock entries.']],
         auto: async (ctx) => {
@@ -386,7 +417,7 @@ module.exports = [
         },
       },
       {
-        id: 'TC-10.5-08', ac: 'AC3', type: 'Security', name: 'Cashier and Inventory Staff cannot open the audit log',
+        id: 'TC-10.5-08', ac: 'AC2', type: 'Security', name: 'Cashier and Inventory Staff cannot open the audit log',
         description: '§2.2 AUDIT_VIEW is ✗ for these roles.', pre: need(FRESH_DATA, accounts('cashier1', 'inventory1'), API_CLIENT), preExpect: READY,
         steps: [['As cashier1 and inventory1 send GET /api/audit-logs.', 'HTTP 403 for both; no Audit Log menu.']],
         auto: async (ctx) => {
@@ -403,7 +434,7 @@ module.exports = [
         ],
         auto: async (ctx) => {
           await ctx.checkout([['P005', 1]]); const before = await ctx.audit(); const t = before[0];
-          ctx.at(1); ctx.saw('UI check');
+          ctx.at(1); ctx.manual('no edit or delete control on an audit entry');
           ctx.at(2); const st = [];
           for (const u of ['ho1', 'admin1']) { const c = ctx.as(u); st.push((await c.put(`${REPORT.audit}/${t.id}`, { action: 'X' })).status, (await c.patch(`${REPORT.audit}/${t.id}`, { action: 'X' })).status, (await c.del(`${REPORT.audit}/${t.id}`)).status, (await c.del(REPORT.audit)).status); }
           check(st.every((s) => [403, 404, 405].includes(s)), st.join(', '));
@@ -412,7 +443,7 @@ module.exports = [
         },
       },
       {
-        id: 'TC-10.5-10', ac: 'AC4', type: 'Integrity', name: 'Audit history is kept in full and stays reachable',
+        id: 'TC-10.5-10', ac: 'AC3', type: 'Integrity', name: 'Audit history is kept in full and stays reachable',
         description: 'Entries survive object deletion and restarts, and older entries can still be paged to.', pre: need(FRESH_DATA, accounts('ho1'), "Recent activity: ho1 created and edited a product, cashier1 made a sale, and inventory1 then made 210 stock receipts."), preExpect: READY,
         steps: [
           ['Note the earliest entries; as ho1 delete the product; restart the application; re-open the log.', 'The noted entries are still there, unchanged.'],
@@ -429,6 +460,57 @@ module.exports = [
           const p1 = (await ctx.as('ho1').get(REPORT.audit)).body; const p2 = (await ctx.as('ho1').get(`${REPORT.audit}?page=2`)).body;
           const ids = new Set([...p1, ...p2].map((a) => a.id));
           check(ids.size >= 213, `page 1 has ${p1.length} entries, page 2 adds ${ids.size - p1.length}; the oldest entries are unreachable`);
+        },
+      },
+    ],
+  },
+  // ============================================================== US-10.6
+  {
+    ...S, id: 'US-10.6', name: 'Dashboards and organisation overview',
+    story: 'As a Store Manager / HO Manager, I want a dashboard with today\'s figures and open work so that I see at a glance what needs attention.',
+    acs: [
+      { id: 'AC1', text: 'Store dashboard: today\'s sales, transactions and items sold, the low-stock alerts and the store\'s pending stock requests.', rules: 'FR-RPT-01, BR-19' },
+      { id: 'AC2', text: 'HO organisation overview: revenue and transactions per store and the number of pending stock requests.', rules: 'FR-RPT-01' },
+    ],
+    cases: [
+      {
+        id: 'TC-10.6-01', ac: 'AC1', type: 'Functional', name: 'Store dashboard shows today\'s figures, low-stock alerts and pending requests',
+        description: 'Figures on the Store Manager dashboard.', pre: need(FRESH_DATA, accounts('manager1'), stock('Downtown', ["Denim Jeans", 8, 10], ["Rain Jacket", 3, 5]), "Today cashier1 sold 2 Classic T-Shirts (one sale) and 1 Baseball Cap (another sale); manager1 requested 10 Denim Jeans (REQUESTED)."), preExpect: READY,
+        steps: [
+          ['As manager1 open the Dashboard.', "Today's sales 42.00, transactions 2, items sold 3."],
+          ['Read the low-stock alerts and pending requests.', 'Low stock lists Denim Jeans and Rain Jacket; the Denim Jeans request x10 is pending.'],
+        ],
+        auto: async (ctx) => {
+          await ctx.checkout([['P001', 2]], { paymentMethod: 'CARD' }); await ctx.checkout([['P005', 1]], { paymentMethod: 'CARD' });
+          const req = (await submitRequest(ctx, [['P002', 10]])).body;
+          ctx.at(1);
+          const sm = (((await ctx.as('manager1').get('/api/sales?storeId=STORE_001')).body || {}).summary) || {};
+          check(sm.todaysSales === 42 && sm.transactions === 2 && sm.itemsSold === 3, `today ${sm.todaysSales}, transactions ${sm.transactions}, items ${sm.itemsSold}`);
+          ctx.at(2, '42 / 2 / 3');
+          const inv = ((await ctx.as('manager1').get('/api/inventory?storeId=STORE_001')).body || {}).activityPanel || {};
+          const low = (inv.lowStockAlerts || []).map((r) => r.productId);
+          const pend = (inv.pendingRequests || []).map((r) => r.id);
+          check(low.includes('P002') && low.includes('P004') && pend.includes(req.id), `low ${low.join(', ')}; pending ${pend.length}`);
+          ctx.saw('Denim Jeans, Rain Jacket low; request pending');
+        },
+      },
+      {
+        id: 'TC-10.6-02', ac: 'AC2', type: 'Functional', name: 'HO overview shows revenue and transactions per store and pending requests',
+        description: 'Figures on the HO Home page.', pre: need(FRESH_DATA, accounts('ho1'), "Today cashier1 sold 2 Classic T-Shirts at Downtown Store and cashier2 (an Uptown cashier created by admin1) sold 1 pair of Denim Jeans; manager1 requested 10 Denim Jeans (REQUESTED); manager2 requested 2 Running Sneakers and ho1 rejected it."), preExpect: READY,
+        steps: [
+          ['As ho1 open Home.', 'Downtown revenue 30.00 / 1 transaction; Uptown 45.00 / 1 transaction; Pending stock requests 1.'],
+        ],
+        auto: async (ctx) => {
+          await ctx.createUser('cashier2', 'CASHIER', 'STORE_002');
+          await ctx.checkout([['P001', 2]], { paymentMethod: 'CARD' }); await ctx.checkout([['P002', 1]], { paymentMethod: 'CARD' }, 'cashier2');
+          await submitRequest(ctx, [['P002', 10]]); const r2 = (await submitRequest(ctx, [['P003', 2]], 'manager2')).body;
+          await ctx.as('ho1').post(RF08.reject(r2.id), { reason: 'QC' });
+          ctx.at(1);
+          const per = [];
+          for (const st of ['STORE_001', 'STORE_002']) { const x = ((await ctx.as('ho1').get(`/api/sales?storeId=${st}`)).body || {}).summary || {}; per.push([x.revenue, x.transactions]); }
+          const pending = ((await ctx.as('ho1').get(RF08.requests)).body || []).filter((r) => !['COMPLETED', 'REJECTED'].includes(r.status)).length;
+          check(JSON.stringify(per) === JSON.stringify([[30, 1], [45, 1]]) && pending === 1, `per store ${JSON.stringify(per)}; pending ${pending}`);
+          ctx.saw('30/1, 45/1, pending 1');
         },
       },
     ],

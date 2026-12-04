@@ -20,17 +20,17 @@ async function seedStore2(ctx) {
 const denied = async (ctx) => (await ctx.audit()).filter((a) => /DENIED/i.test(JSON.stringify(a))).length;
 
 module.exports = [{
-  pbi: 'RF-07', sprint: 'S3', backlog: 'US-06.6', id: 'US-07.1', name: 'Search completed sales history',
-  story: 'As a Cashier, I want to search the completed sales of my store so that I can verify previous transactions when a customer asks. (Sprint backlog item US-06.6 "filters + store-scope permission tests".)',
+  pbi: 'RF-07', sprint: 'S3', backlog: 'US-06.6', id: 'US-07.1', name: 'Find completed sales',
+  story: 'As a Cashier, I want to look up recent sales of my store so that I can verify a transaction when a customer asks. (Sprint backlog item US-06.6 "filters + store-scope permission tests"; ACs per BRS as-built 2026-12-03.)',
   acs: [
-    { id: 'AC1', text: 'Filter by date range (default today), receipt number, cashier and payment method; results are paginated 20 rows per page, newest first, showing receipt number, time, cashier, item count, total and payment method.', rules: 'FR-POS-10, NFR-03' },
-    { id: 'AC2', text: 'Cashier / Store Manager see only receipts of their assigned stores (active store by default, switchable among assigned stores); HO Manager sees the whole chain and can filter by store.', rules: 'BR-09, BR-02, §2.2 SALE_VIEW' },
-    { id: 'AC3', text: 'Given a request for a store outside the user\'s scope, the server returns 403 and writes a DENIED audit entry.', rules: 'BR-02, FR-ACC-04, NFR-10' },
-    { id: 'AC4', text: 'The list offers no cancel, return, refund or edit action.', rules: 'BR-08, D-03, FR-POS-13' },
+    { id: 'AC1', text: 'Recent receipts at checkout list today\'s completed sales of the store (up to 30), newest first.', rules: 'FR-POS-10' },
+    { id: 'AC2', text: 'The Sales page shows the store\'s transactions to a Store Manager and HO Manager (HO picks the store) and only the cashier\'s own sales to a Cashier.', rules: 'BR-02, §2.2 SALES_VIEW' },
+    { id: 'AC3', text: '[API only] The sales-history API filters by date range (default today), receipt number, cashier and payment method, with paging (20 per page, newest first).', rules: 'FR-POS-10, NFR-03' },
+    { id: 'AC4', text: 'A request for another store is refused with 403 and an ACCESS_DENIED audit entry; no cancel, return, refund or edit action exists for a completed sale.', rules: 'BR-02, BR-08, FR-ACC-04' },
   ],
   cases: [
     {
-      id: 'TC-07.1-01', ac: 'AC1', type: 'Functional', name: 'Date range filter, defaulting to today',
+      id: 'TC-07.1-01', ac: 'AC3', type: 'Functional', name: 'Date range filter, defaulting to today',
       description: 'Only receipts inside the chosen range are listed; without a range the list shows today.',
       pre: need(FRESH_DATA, signedIn('manager1', 'Sales history'), "Two completed sales at Downtown Store made today, and one Downtown sale dated three days ago (back-dated in the test database)."), preExpect: READY,
       steps: [
@@ -54,7 +54,7 @@ module.exports = [{
       },
     },
     {
-      id: 'TC-07.1-02', ac: 'AC1', type: 'Functional', name: 'Filter by receipt number',
+      id: 'TC-07.1-02', ac: 'AC3', type: 'Functional', name: 'Filter by receipt number',
       description: 'Searching a receipt number returns exactly that receipt.',
       pre: need(FRESH_DATA, signedIn('manager1', 'Sales history'), "Completed sales at Downtown Store: cashier1 sold 1 Classic T-Shirt (Cash) and 2 Baseball Caps (Card); cashier1b, a second Downtown cashier created by admin1, sold 1 pair of Running Sneakers (Cash)."), preExpect: READY,
       steps: [['As manager1 open Sales history and note the receipt number of the Baseball Cap x2 sale.', 'The receipt is in the list.'],
@@ -68,7 +68,7 @@ module.exports = [{
       },
     },
     {
-      id: 'TC-07.1-03', ac: 'AC1', type: 'Functional', name: 'Filter by cashier (cannot reach another store)',
+      id: 'TC-07.1-03', ac: 'AC3', type: 'Functional', name: 'Filter by cashier (cannot reach another store)',
       description: 'The cashier filter narrows the list to one cashier and never widens the store scope.',
       pre: need(FRESH_DATA, signedIn('manager1', 'Sales history'), "Completed sales at Downtown Store: cashier1 sold 1 Classic T-Shirt (Cash) and 2 Baseball Caps (Card); cashier1b, a second Downtown cashier created by admin1, sold 1 pair of Running Sneakers (Cash).", "A completed sale at Uptown Store: cashier2, an Uptown cashier created by admin1, sold 1 pair of Denim Jeans (Cash)."), preExpect: READY,
       steps: [['As manager1 filter Sales history by cashier "cashier1b".', 'Exactly one row: the Sneakers sale.'],
@@ -85,7 +85,7 @@ module.exports = [{
       },
     },
     {
-      id: 'TC-07.1-04', ac: 'AC1', type: 'Functional', name: 'Filter by payment method',
+      id: 'TC-07.1-04', ac: 'AC3', type: 'Functional', name: 'Filter by payment method',
       description: 'Only receipts paid with the chosen method are listed.',
       pre: need(FRESH_DATA, signedIn('manager1', 'Sales history'), "Completed sales at Downtown Store: cashier1 sold 1 Classic T-Shirt (Cash) and 2 Baseball Caps (Card); cashier1b, a second Downtown cashier created by admin1, sold 1 pair of Running Sneakers (Cash)."), preExpect: READY,
       steps: [['As manager1 filter Sales history by payment method Card.', 'Exactly one row: the Baseball Cap x2 sale.']],
@@ -97,7 +97,7 @@ module.exports = [{
       },
     },
     {
-      id: 'TC-07.1-05', ac: 'AC1', type: 'Functional', name: 'Pagination of 20 rows, newest first, with all columns',
+      id: 'TC-07.1-05', ac: 'AC3', type: 'Functional', name: 'Pagination of 20 rows, newest first, with all columns',
       description: 'Page size, ordering and the columns shown for each receipt.',
       pre: need(FRESH_DATA, signedIn('manager1', 'Sales history'), "25 completed sales of 1 Baseball Cap each, made by cashier1 at Downtown Store."), preExpect: READY,
       steps: [
@@ -122,10 +122,10 @@ module.exports = [{
       },
     },
     {
-      id: 'TC-07.1-06', ac: 'AC2', type: 'Functional', name: 'Cashier sees every receipt of the assigned store',
-      description: 'Store scope for Cashier is the store, not only the cashier\'s own receipts.',
+      id: 'TC-07.1-06', ac: 'AC1', type: 'Functional', name: 'Recent receipts at checkout list every sale of the store today',
+      description: 'The checkout Recent Sales list is store-wide, not only the cashier\'s own receipts.',
       pre: need(FRESH_DATA, accounts('cashier1'), "Completed sales at Downtown Store: cashier1 sold 1 Classic T-Shirt (Cash) and 2 Baseball Caps (Card); cashier1b, a second Downtown cashier created by admin1, sold 1 pair of Running Sneakers (Cash).", "A completed sale at Uptown Store: cashier2, an Uptown cashier created by admin1, sold 1 pair of Denim Jeans (Cash)."), preExpect: READY,
-      steps: [['Sign in as cashier1 and open sales history (Recent Sales).', 'The 3 Downtown receipts are listed, including cashier1b\'s Sneakers sale; no Uptown receipt.']],
+      steps: [['Sign in as cashier1 and open Recent Sales on the checkout screen.', 'The 3 Downtown receipts are listed, including cashier1b\'s Sneakers sale; no Uptown receipt.']],
       auto: async (ctx) => {
         const { a, b, c } = await seedStore1(ctx); const d = await seedStore2(ctx);
         ctx.at(1);
@@ -172,28 +172,31 @@ module.exports = [{
       },
     },
     {
-      id: 'TC-07.1-10', retired: 'Needs multi-store user assignment (D-04): users carry a single storeId; adding store lists and an active-store switch is a data-model change (BUG-063).', ac: 'AC2', type: 'Functional', name: 'User assigned to two stores starts on the active store and can switch',
-      description: 'Multi-store assignment (D-04): default to the active store, switch among assigned stores only.',
-      pre: need(FRESH_DATA, accounts('manager1', 'admin1'), "manager1 assigned to both Downtown Store and Uptown Store by admin1 on the Users screen.", "Completed sales at Downtown Store: cashier1 sold 1 Classic T-Shirt (Cash) and 2 Baseball Caps (Card); cashier1b, a second Downtown cashier created by admin1, sold 1 pair of Running Sneakers (Cash).", "A completed sale at Uptown Store: cashier2, an Uptown cashier created by admin1, sold 1 pair of Denim Jeans (Cash)."), preExpect: READY,
+      id: 'TC-07.1-10', ac: 'AC2', retired: 'BRS as-built 2026-12-03, D-04: each user belongs to one store; multi-store assignment is not in scope.', type: 'Functional', name: 'User assigned to two stores starts on the active store and can switch',
+      description: 'Multi-store assignment (D-04: one role, several stores): the Admin assigns a user to several stores; the user works in one active store at a time and switches among the assigned stores only.',
+      pre: need(FRESH_DATA, accounts('manager1', 'admin1'), "Completed sales at Downtown Store: cashier1 sold 1 Classic T-Shirt (Cash) and 2 Baseball Caps (Card); cashier1b, a second Downtown cashier created by admin1, sold 1 pair of Running Sneakers (Cash).", "A completed sale at Uptown Store: cashier2, an Uptown cashier created by admin1, sold 1 pair of Denim Jeans (Cash)."), preExpect: READY,
       steps: [
+        ['As admin1 open Users, edit manager1 (Store Manager, Downtown Store), assign the stores Downtown Store and Uptown Store and save.', 'manager1 is saved with both stores; reopening the user shows Downtown Store and Uptown Store.'],
         ['Sign in as manager1 and choose Downtown as active store; open Sales history.', 'Downtown receipts are listed.'],
         ['Switch the store to Uptown.', 'Only the Uptown receipt is listed.'],
       ],
       auto: async (ctx) => {
         await seedStore1(ctx); const d = await seedStore2(ctx);
-        await ctx.as('admin1').put('/api/users/U004', { storeIds: ['STORE_001', 'STORE_002'] });
-        const me = (await ctx.as('manager1').get('/api/auth/me')).body;
-        if (!Array.isArray(me.storeIds) || me.storeIds.length < 2) blocked('A user can be assigned to only one store (storeId); multi-store assignment does not exist');
         ctx.at(1);
+        const put = await ctx.as('admin1').put('/api/users/U004', { storeIds: ['STORE_001', 'STORE_002'] });
+        const me = (await ctx.as('manager1').get('/api/auth/me')).body || {};
+        const stores = Array.isArray(me.storeIds) ? me.storeIds : [me.storeId].filter(Boolean);
+        check(stores.length === 2, `${show(put)}; manager1 still has ${stores.length} store (${stores.join(', ') || '—'}) — a user can be assigned to only one store`);
+        ctx.at(2, stores.join(', '));
         const a = historyIds(await history(ctx, 'manager1', 'storeId=STORE_001'));
         check(a.length === 3, `${a.length} receipts`);
-        ctx.at(2, '3 Downtown receipts');
+        ctx.at(3, '3 Downtown receipts');
         const b = historyIds(await history(ctx, 'manager1', 'storeId=STORE_002'));
         check(b.length === 1 && b[0] === d.id, `${b.length} receipts`);
       },
     },
     {
-      id: 'TC-07.1-11', ac: 'AC3', type: 'Security', name: 'Cashier asking for another store\'s history gets 403 and an audit entry',
+      id: 'TC-07.1-11', ac: 'AC4', type: 'Security', name: 'Cashier asking for another store\'s history gets 403 and an audit entry',
       description: 'Out-of-scope request by a Cashier is refused and audited.',
       pre: need(FRESH_DATA, accounts('cashier1', 'ho1'), "Completed sales at Downtown Store: cashier1 sold 1 Classic T-Shirt (Cash) and 2 Baseball Caps (Card); cashier1b, a second Downtown cashier created by admin1, sold 1 pair of Running Sneakers (Cash).", "A completed sale at Uptown Store: cashier2, an Uptown cashier created by admin1, sold 1 pair of Denim Jeans (Cash).", API_CLIENT), preExpect: READY,
       steps: [
@@ -212,7 +215,7 @@ module.exports = [{
       },
     },
     {
-      id: 'TC-07.1-12', ac: 'AC3', type: 'Security', name: 'Store Manager asking for another store\'s history gets 403 and an audit entry',
+      id: 'TC-07.1-12', ac: 'AC4', type: 'Security', name: 'Store Manager asking for another store\'s history gets 403 and an audit entry',
       description: 'Out-of-scope request by a Store Manager is refused and audited.',
       pre: need(FRESH_DATA, accounts('manager1', 'ho1'), "Completed sales at Downtown Store: cashier1 sold 1 Classic T-Shirt (Cash) and 2 Baseball Caps (Card); cashier1b, a second Downtown cashier created by admin1, sold 1 pair of Running Sneakers (Cash).", "A completed sale at Uptown Store: cashier2, an Uptown cashier created by admin1, sold 1 pair of Denim Jeans (Cash).", API_CLIENT), preExpect: READY,
       steps: [
@@ -230,7 +233,7 @@ module.exports = [{
       },
     },
     {
-      id: 'TC-07.1-13', ac: 'AC3', type: 'Security', name: 'Roles without sales-history access are refused',
+      id: 'TC-07.1-13', ac: 'AC4', type: 'Security', name: 'Roles without sales-history access are refused',
       description: 'Inventory Staff and System Admin hold no SALE_VIEW permission (§2.2); requests without a valid token are refused.',
       pre: need(FRESH_DATA, accounts('inventory1', 'admin1'), API_CLIENT), preExpect: READY,
       steps: [
@@ -276,7 +279,28 @@ module.exports = [{
       id: 'TC-07.1-15', ac: 'AC4', type: 'UI', name: 'History and receipt views offer no cancel, return, refund or edit action',
       description: 'Manual UI check for every role that can open the history.',
       pre: need(FRESH_DATA, accounts('cashier1', 'manager1', 'ho1'), "Completed sales at Downtown Store: cashier1 sold 1 Classic T-Shirt (Cash) and 2 Baseball Caps (Card); cashier1b, a second Downtown cashier created by admin1, sold 1 pair of Running Sneakers (Cash)."), preExpect: READY,
-      steps: [['Sign in as cashier1, manager1 and ho1 in turn; open sales history and open a receipt.', 'Only view (and reprint) actions are available; no cancel, return, refund or edit button.']],
+      steps: [['Sign in as cashier1, manager1 and ho1 in turn; open sales history and open a receipt.', 'Only view (and print) actions are available; no cancel, return, refund or edit button.']],
+    },
+    {
+      id: 'TC-07.1-16', ac: 'AC2', type: 'Functional', name: 'Sales page: a Cashier sees only own sales, the Store Manager the whole store',
+      description: 'Cashier scope on the Sales page is the cashier\'s own sales; Store Manager scope is the store.',
+      pre: need(FRESH_DATA, accounts('cashier1', 'manager1'), "Completed sales at Downtown Store: cashier1 sold 1 Classic T-Shirt (Cash) and 2 Baseball Caps (Card); cashier1b, a second Downtown cashier created by admin1, sold 1 pair of Running Sneakers (Cash)."), preExpect: READY,
+      steps: [
+        ['Sign in as cashier1 and open the Sales page.', 'Only cashier1\'s 2 sales are listed (T-Shirt, Baseball Caps); cashier1b\'s Sneakers sale is not.'],
+        ['Sign in as manager1 and open the Sales page.', 'All 3 Downtown sales are listed in recent transactions.'],
+      ],
+      auto: async (ctx) => {
+        const { a, b, c } = await seedStore1(ctx);
+        ctx.at(1);
+        const cr = (await ctx.as('cashier1').get('/api/sales')).body || {};
+        const own = (cr.recentTransactions || []).map((x) => x.id);
+        check(own.length === 2 && own.includes(a.id) && own.includes(b.id) && !own.includes(c.id), `cashier1 sees ${own.length} sales; cashier1b's listed: ${own.includes(c.id)}`);
+        ctx.at(2, '2 own sales');
+        const mr = (await ctx.as('manager1').get('/api/sales')).body || {};
+        const all = (mr.recentTransactions || []).map((x) => x.id);
+        check([a.id, b.id, c.id].every((x) => all.includes(x)), `manager1 sees ${all.length} sales`);
+        ctx.saw('3 Downtown sales');
+      },
     },
   ],
 }];
